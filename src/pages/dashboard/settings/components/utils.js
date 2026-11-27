@@ -3,11 +3,37 @@ import { Store, Package, FileText, TrendingUp, Globe } from 'lucide-react';
 export const isFree = (plan) =>
   Number(plan?.monthlyPrice ?? 0) === 0 && Number(plan?.yearlyPrice ?? 0) === 0;
 
-export const getPlanPrice = (plan, interval) =>
-  interval === 'year' ? Number(plan?.yearlyPrice ?? 0) : Number(plan?.monthlyPrice ?? 0);
+// مدد الاشتراك: شهر، 3 أشهر، 6 أشهر، سنة، سنتان — المتاحة لكل خطة تأتي من الـ API (plan.intervals)
+export const INTERVAL_ORDER = ['month', 'quarter', 'semester', 'year', 'biennial'];
+export const INTERVAL_MONTHS = { month: 1, quarter: 3, semester: 6, year: 12, biennial: 24 };
+const PRICE_FIELD = { month: 'monthlyPrice', quarter: 'quarterlyPrice', semester: 'semiannualPrice', year: 'yearlyPrice', biennial: 'biennialPrice' };
 
-// السنوي يُعرض بما يعادله شهرياً (12000/سنة ← 1000/شهر)، والمبلغ المدفوع فعلاً يظهر في سطر «تُدفع … سنوياً»
-export const perMonth = (amount, interval) => (interval === 'year' ? Math.round(Number(amount) / 12) : Number(amount));
+const intervalEntry = (plan, interval) => plan?.intervals?.find((x) => x.interval === interval);
+
+export const getPlanPrice = (plan, interval) =>
+  Number(intervalEntry(plan, interval)?.price ?? plan?.[PRICE_FIELD[interval]] ?? 0);
+
+/** الخطة معروضة بهذه المدة؟ (مفعّلة عامةً ولها سعر — يحسبه الـ API) */
+export const planOffers = (plan, interval) =>
+  Array.isArray(plan?.intervals) ? plan.intervals.some((x) => x.interval === interval) : interval === 'month' || interval === 'year';
+
+/** المدد المعروضة في الاختيار: كل مدة متاحة في خطة واحدة على الأقل */
+export const intervalsOf = (plans) => {
+  const set = new Set((plans || []).flatMap((p) => (Array.isArray(p?.intervals) ? p.intervals.map((x) => x.interval) : ['month', 'year'])));
+  return INTERVAL_ORDER.filter((i) => set.has(i));
+};
+
+/** نسبة التوفير مقارنة بالدفع الشهري */
+export const savingsOf = (plan, interval) => {
+  const e = intervalEntry(plan, interval);
+  if (e) return e.savingPercent || 0;
+  const full = Number(plan?.monthlyPrice ?? 0) * INTERVAL_MONTHS[interval];
+  const price = getPlanPrice(plan, interval);
+  return full > 0 && price < full ? Math.round((1 - price / full) * 100) : 0;
+};
+
+// المدة الطويلة تُعرض بما يعادلها شهرياً (12000/سنة ← 1000/شهر)، والمبلغ المدفوع فعلاً في سطر «تُدفع … كل …»
+export const perMonth = (amount, interval) => Math.round(Number(amount) / (INTERVAL_MONTHS[interval] || 1));
 
 export const getDiscountedPrice = (price, couponInfo) => {
   if (!couponInfo || price <= 0) return price;

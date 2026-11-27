@@ -10,7 +10,7 @@ import { getAccessToken } from '../../../../services/access-token';
 import CouponInput from '../../../../components/CouponInput';
 import SectionTitle from './SectionTitle';
 import TrialOffer from '../../../../components/TrialOffer';
-import { isFree, getPlanPrice, getDiscountedPrice, buildFeatureSummary, perMonth } from './utils';
+import { isFree, getPlanPrice, getDiscountedPrice, buildFeatureSummary, perMonth, planOffers, intervalsOf, savingsOf } from './utils';
 
 export default function SubscriptionTab() {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'settings' });
@@ -50,6 +50,12 @@ export default function SubscriptionTab() {
   useEffect(() => {
     axios.get(`${baseURL}/plans?active=true`).then(r => setPlans(r.data)).catch(() => {});
   }, []);
+
+  // المدة المختارة لم تعد متاحة (أوقفها الأدمن): السنة إن وُجدت وإلا أول مدة متاحة
+  const periods = intervalsOf(plans);
+  useEffect(() => {
+    if (periods.length && !periods.includes(subInterval)) setSubInterval(periods.includes('year') ? 'year' : periods[0]);
+  }, [periods.join(','), subInterval]);
 
   const showSubToast = (msg, type = 'success') => {
     setSubToast({ msg, type });
@@ -163,9 +169,9 @@ export default function SubscriptionTab() {
               : (
                 <div className="space-y-3">
                   <div className="flex gap-1 bg-gray-100 dark:bg-zinc-800 rounded-xl p-1 w-fit">
-                    {['year', 'month'].map(iv => (
+                    {periods.map(iv => (
                       <button key={iv} onClick={() => setSubInterval(iv)} className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-colors ${subInterval === iv ? 'bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-400'}`}>
-                        {iv === 'month' ? t('sub_monthly') : t('sub_annual')}
+                        {t(`iv_${iv}`)}
                       </button>
                     ))}
                   </div>
@@ -173,7 +179,8 @@ export default function SubscriptionTab() {
                     const price = getPlanPrice(plan, subInterval);
                     const discountedPrice = getDiscountedPrice(price, couponInfo);
                     const hasDiscount = couponInfo && !isFree(plan) && discountedPrice < price;
-                    const savings = plan.monthlyPrice > 0 ? Math.round((1 - Number(plan.yearlyPrice) / (Number(plan.monthlyPrice) * 12)) * 100) : 0;
+                    const savings = savingsOf(plan, subInterval);
+                    const offered = isFree(plan) || planOffers(plan, subInterval);
                     return (
                       <div key={plan.id} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800 rounded-2xl hover:border-indigo-200 dark:hover:border-indigo-800 transition-all">
                         <div className="flex items-center gap-3">
@@ -193,17 +200,18 @@ export default function SubscriptionTab() {
                                   : <><span className="font-bold text-gray-700 dark:text-zinc-300">{perMonth(price, subInterval).toLocaleString()} {plan.currency}</span> / {t('sub_monthly_short')}</>
                               }
                             </p>
-                            {!isFree(plan) && subInterval === 'year' && (
-                              <p className="text-[10px] text-gray-400 dark:text-zinc-500 mt-0.5">{t('billed_yearly', { price: discountedPrice.toLocaleString(), currency: plan.currency })}</p>
+                            {!isFree(plan) && offered && subInterval !== 'month' && (
+                              <p className="text-[10px] text-gray-400 dark:text-zinc-500 mt-0.5">{t('billed_period', { price: discountedPrice.toLocaleString(), currency: plan.currency, period: t(`iv_every_${subInterval}`) })}</p>
                             )}
-                            {!isFree(plan) && subInterval === 'year' && savings > 0 && (
+                            {!isFree(plan) && !offered && <p className="text-[10px] text-amber-600 font-bold mt-0.5">{t('iv_not_offered')}</p>}
+                            {!isFree(plan) && offered && subInterval !== 'month' && savings > 0 && (
                               <p className="text-[10px] text-emerald-500 font-bold mt-0.5">{t('save_pct', { pct: savings })}</p>
                             )}
                           </div>
                         </div>
                         <button
                           onClick={() => handleSubscribe(plan.id, subInterval)}
-                          disabled={!!subscribing}
+                          disabled={!!subscribing || !offered}
                           className="flex items-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-black rounded-xl hover:opacity-90 active:scale-95 disabled:opacity-50 transition-all"
                         >
                           {subscribing === plan.id ? <Loader2 size={13} className="animate-spin" /> : <ChevronRight size={13} />}
@@ -226,7 +234,7 @@ export default function SubscriptionTab() {
                 <div>
                   <p className="font-black text-lg text-gray-900 dark:text-white leading-tight">{subscription.plan.name}</p>
                   <p className="text-xs text-gray-400 dark:text-zinc-500 font-medium">
-                    {subscription.interval === 'month' ? t('sub_monthly') : t('sub_annual')}
+                    {t(`iv_${subscription.interval}`)}
                   </p>
                 </div>
               </div>
@@ -256,9 +264,15 @@ export default function SubscriptionTab() {
                   </button>
                 )}
               </div>
-              {!isFree(subscription.plan) && subscription.interval === 'year' && (
+              {!isFree(subscription.plan) && subscription.interval !== 'month' && (
                 <p className="text-xs text-gray-400 dark:text-zinc-500 mt-1">
-                  {t('billed_yearly', { price: getPlanPrice(subscription.plan, 'year').toLocaleString(), currency: subscription.plan.currency })}
+                  {t('billed_period', { price: getPlanPrice(subscription.plan, subscription.interval).toLocaleString(), currency: subscription.plan.currency, period: t(`iv_every_${subscription.interval}`) })}
+                </p>
+              )}
+              {/* مدة أوقفها الأدمن: يكمل حتى النهاية ولا يجدد بها */}
+              {!isFree(subscription.plan) && subscription.renewable === false && (
+                <p className="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-bold leading-relaxed">
+                  {t('sub_not_renewable', { period: t(`iv_${subscription.interval}`), date: formatDate(subscription.endDate) })}
                 </p>
               )}
             </div>
@@ -339,9 +353,9 @@ export default function SubscriptionTab() {
             <p className="px-6 pb-2 text-xs text-gray-400 dark:text-zinc-500">{t('sub_current_label')}: <span className="font-bold text-gray-600 dark:text-zinc-300">{subscription?.plan?.name}</span></p>
             <div className="px-6 pb-4">
               <div className="flex gap-1 bg-gray-100 dark:bg-zinc-800 rounded-xl p-1 w-fit">
-                {['year', 'month'].map(iv => (
+                {periods.map(iv => (
                   <button key={iv} onClick={() => setSubInterval(iv)} className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-colors ${subInterval === iv ? 'bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-400'}`}>
-                    {iv === 'month' ? t('sub_monthly') : t('sub_annual')}
+                    {t(`iv_${iv}`)}
                   </button>
                 ))}
               </div>
@@ -366,7 +380,8 @@ export default function SubscriptionTab() {
                 const price = getPlanPrice(plan, subInterval);
                 const discountedPrice = getDiscountedPrice(price, couponInfo);
                 const hasDiscount = couponInfo && discountedPrice < price;
-                const savings = plan.monthlyPrice > 0 ? Math.round((1 - Number(plan.yearlyPrice) / (Number(plan.monthlyPrice) * 12)) * 100) : 0;
+                const savings = savingsOf(plan, subInterval);
+                    const offered = isFree(plan) || planOffers(plan, subInterval);
                 const featureRows = buildFeatureSummary(plan.features, t);
                 return (
                   <div key={plan.id} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-zinc-800 rounded-2xl hover:border-indigo-200 dark:hover:border-indigo-800 transition-all">
@@ -382,10 +397,11 @@ export default function SubscriptionTab() {
                         }
                         {' / '}{t('sub_monthly_short')}
                       </p>
-                      {subInterval === 'year' && (
-                        <p className="text-[10px] text-gray-400 dark:text-zinc-500 mt-0.5">{t('billed_yearly', { price: discountedPrice.toLocaleString(), currency: plan.currency })}</p>
+                      {offered && subInterval !== 'month' && (
+                        <p className="text-[10px] text-gray-400 dark:text-zinc-500 mt-0.5">{t('billed_period', { price: discountedPrice.toLocaleString(), currency: plan.currency, period: t(`iv_every_${subInterval}`) })}</p>
                       )}
-                      {subInterval === 'year' && savings > 0 && <p className="text-[10px] text-emerald-500 font-bold mt-0.5">{t('save_pct', { pct: savings })}</p>}
+                      {!offered && <p className="text-[10px] text-amber-600 font-bold mt-0.5">{t('iv_not_offered')}</p>}
+                      {offered && subInterval !== 'month' && savings > 0 && <p className="text-[10px] text-emerald-500 font-bold mt-0.5">{t('save_pct', { pct: savings })}</p>}
                       {featureRows.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
                           {featureRows.slice(0, 3).map(({ icon: Icon, text }) => (
@@ -396,7 +412,7 @@ export default function SubscriptionTab() {
                     </div>
                     <button
                       onClick={() => setConfirmUpgrade({ plan, price, discountedPrice, hasDiscount })}
-                      disabled={!!subscribing}
+                      disabled={!!subscribing || !offered}
                       className="flex items-center gap-1.5 px-4 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-black rounded-xl active:scale-95 disabled:opacity-50 transition-all shrink-0 ms-3"
                     >
                       {subscribing === plan.id ? <Loader2 size={13} className="animate-spin" /> : <Zap size={13} />}

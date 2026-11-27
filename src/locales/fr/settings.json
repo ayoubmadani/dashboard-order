@@ -235,5 +235,17 @@
   "plugins_empty": "Aucune société avec ce nom.",
   "plugins_empty_connected": "Aucune société de livraison connectée pour l'instant.",
   "plugins_load_error": "Impossible de charger les sociétés. Réessayez.",
-  "plugins_retry": "Réessayer"
+  "plugins_retry": "Réessayer",
+  "iv_month": "Mensuel",
+  "iv_quarter": "3 mois",
+  "iv_semester": "6 mois",
+  "iv_year": "Annuel",
+  "iv_biennial": "2 ans",
+  "iv_every_quarter": "3 mois",
+  "iv_every_semester": "6 mois",
+  "iv_every_year": "an",
+  "iv_every_biennial": "2 ans",
+  "billed_period": "Payé {{price}} {{currency}} tous les {{period}}",
+  "iv_not_offered": "Non disponible pour cette durée",
+  "sub_not_renewable": "Votre durée ({{period}}) n'est plus renouvelable. Votre abonnement reste actif jusqu'au {{date}}, puis choisissez une autre durée."
 }

@@ -235,5 +235,17 @@
   "plugins_empty": "No company with this name.",
   "plugins_empty_connected": "No delivery company connected yet.",
   "plugins_load_error": "Couldn't load the companies. Try again.",
-  "plugins_retry": "Try again"
+  "plugins_retry": "Try again",
+  "iv_month": "Monthly",
+  "iv_quarter": "3 months",
+  "iv_semester": "6 months",
+  "iv_year": "Yearly",
+  "iv_biennial": "2 years",
+  "iv_every_quarter": "3 months",
+  "iv_every_semester": "6 months",
+  "iv_every_year": "year",
+  "iv_every_biennial": "2 years",
+  "billed_period": "Billed {{price}} {{currency}} every {{period}}",
+  "iv_not_offered": "Not available for this period",
+  "sub_not_renewable": "Your period ({{period}}) can no longer be renewed. Your plan stays active until {{date}}; then pick another period."
 }

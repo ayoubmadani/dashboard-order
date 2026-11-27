@@ -235,5 +235,17 @@
   "plugins_empty": "لا توجد شركة بهذا الاسم.",
   "plugins_empty_connected": "لم تربط أي شركة توصيل بعد.",
   "plugins_load_error": "تعذّر تحميل الشركات. أعد المحاولة.",
-  "plugins_retry": "إعادة المحاولة"
+  "plugins_retry": "إعادة المحاولة",
+  "iv_month": "شهري",
+  "iv_quarter": "3 أشهر",
+  "iv_semester": "6 أشهر",
+  "iv_year": "سنوي",
+  "iv_biennial": "سنتان",
+  "iv_every_quarter": "3 أشهر",
+  "iv_every_semester": "6 أشهر",
+  "iv_every_year": "سنة",
+  "iv_every_biennial": "سنتين",
+  "billed_period": "تُدفع {{price}} {{currency}} كل {{period}}",
+  "iv_not_offered": "غير متاحة بهذه المدة",
+  "sub_not_renewable": "مدة اشتراكك ({{period}}) لم تعد متاحة للتجديد. يبقى اشتراكك حتى {{date}}، ثم اختر مدة أخرى لتجديده."
 }

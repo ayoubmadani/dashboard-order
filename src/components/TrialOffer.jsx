@@ -6,7 +6,7 @@ import { baseURL } from '../constents/const.';
 import { getAccessToken } from '../services/access-token';
 import { clearPlanCache } from '../services/plan';
 import { trialDismissKey } from '../services/trial';
-import { getPlanPrice, buildFeatureSummary, perMonth } from '../pages/dashboard/settings/components/utils';
+import { getPlanPrice, buildFeatureSummary, perMonth, planOffers, intervalsOf } from '../pages/dashboard/settings/components/utils';
 
 
 
@@ -79,7 +79,9 @@ export default function TrialOffer({ data: preset = null, onClose = null }) {
     }
   };
 
-  const plans = offer.plans.filter((p) => getPlanPrice(p, billing) > 0);
+  // مدد التجديد المتاحة (يحددها الأدمن) — الخطط التي لها سعر بالمدة المختارة
+  const periods = intervalsOf(offer.plans);
+  const plans = offer.plans.filter((p) => planOffers(p, billing) && getPlanPrice(p, billing) > 0);
   // الخطة الوسطى = الأكثر اختياراً
   const popularId = plans[Math.floor((plans.length - 1) / 2)]?.id;
   const period = t('sub_monthly_short');
@@ -95,10 +97,10 @@ export default function TrialOffer({ data: preset = null, onClose = null }) {
 
         <div className="flex justify-center">
           <div className="inline-flex p-1 bg-gray-100 dark:bg-zinc-800 rounded-xl">
-            {['month', 'year'].map((iv) => (
+            {periods.map((iv) => (
               <button key={iv} type="button" onClick={() => setBilling(iv)}
                 className={`px-4 py-1.5 text-sm font-bold rounded-lg transition ${billing === iv ? 'bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-500'}`}>
-                {iv === 'year' ? t('sub_annual') : t('sub_monthly')}
+                {t(`iv_${iv}`)}
               </button>
             ))}
           </div>
@@ -119,9 +121,9 @@ export default function TrialOffer({ data: preset = null, onClose = null }) {
                 <p className="text-xs font-semibold text-gray-500 dark:text-zinc-400">
                   {t('trial_then', { price: perMonth(getPlanPrice(plan, billing), billing).toLocaleString(), currency: plan.currency || 'DZD', period })}
                 </p>
-                {billing === 'year' && (
+                {billing !== 'month' && (
                   <p className="text-[11px] text-gray-400 dark:text-zinc-500">
-                    {t('billed_yearly', { price: getPlanPrice(plan, 'year').toLocaleString(), currency: plan.currency || 'DZD' })}
+                    {t('billed_period', { price: getPlanPrice(plan, billing).toLocaleString(), currency: plan.currency || 'DZD', period: t(`iv_every_${billing}`) })}
                   </p>
                 )}
                 <ul className="mt-4 space-y-2 flex-1">
