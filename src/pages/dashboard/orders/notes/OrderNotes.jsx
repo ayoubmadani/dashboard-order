@@ -1,13 +1,56 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
-import { Loader2, MessageSquareText, Send, X } from 'lucide-react';
+import { Loader2, MessageSquareText, Send, Smartphone, X } from 'lucide-react';
 import { baseURL } from '../../../../constents/const.';
 import { getAccessToken } from '../../../../services/access-token';
 import { noteBody, REASONS } from './notes';
 
 const auth = () => ({ headers: { Authorization: `Bearer ${getAccessToken()}` } });
 const postNote = (orderId, body) => axios.post(`${baseURL}/orders/${orderId}/notes`, body, auth());
+
+// MD SMS: يظهر زر «إعادة إرسال SMS» فقط لمن له هاتف مربوط (طلب واحد لكل جلسة)
+let smsReady = null;
+const smsAvailable = () => {
+  if (!smsReady) {
+    smsReady = axios.get(`${baseURL}/sms`, auth())
+      .then((r) => !!(r.data?.paid && r.data?.device))
+      .catch(() => false);
+  }
+  return smsReady;
+};
+
+/** إعادة إرسال رسالة الطلب للزبون (نفس رابط التأكيد على نفس الدومين) */
+function ResendSms({ orderId, onSent, t }) {
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+  useEffect(() => { smsAvailable().then(setShow); }, []);
+  if (!show) return null;
+  const resend = async () => {
+    if (!window.confirm(t('notes.sms_resend_confirm'))) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      await axios.post(`${baseURL}/sms/orders/${orderId}/resend`, {}, auth());
+      setMsg({ ok: true, text: t('notes.sms_resent') });
+      onSent?.();
+    } catch (e) {
+      setMsg({ ok: false, text: e?.response?.data?.message || e.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="ms-auto flex items-center gap-2">
+      {msg && <span className={`text-[11px] font-semibold ${msg.ok ? 'text-emerald-600' : 'text-red-600'}`}>{msg.text}</span>}
+      <button type="button" onClick={resend} disabled={busy}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-orange-600 bg-orange-50 dark:bg-orange-500/10 hover:bg-orange-100 disabled:opacity-50">
+        {busy ? <Loader2 size={13} className="animate-spin" /> : <Smartphone size={13} />}{t('notes.sms_resend')}
+      </button>
+    </div>
+  );
+}
 
 function ReasonChips({ value, onChange, t }) {
   return (
@@ -88,6 +131,7 @@ export function OrderNotesPanel({ orderId, reloadKey = 0 }) {
       <div className="px-6 py-4 border-b border-gray-100 dark:border-zinc-800 flex items-center gap-2">
         <MessageSquareText size={16} className="text-indigo-500" />
         <h2 className="font-bold text-gray-900 dark:text-white">{t('notes.title')}</h2>
+        <ResendSms orderId={orderId} onSent={load} t={t} />
       </div>
       <div className="p-6 space-y-4">
         <div className="flex gap-2">

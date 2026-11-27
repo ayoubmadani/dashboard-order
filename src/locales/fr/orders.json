@@ -283,7 +283,10 @@
       "delay": "Livraison en retard",
       "duplicate": "Commande en double",
       "other": "Autre raison"
-    }
+    },
+    "sms_resend": "Renvoyer le SMS",
+    "sms_resend_confirm": "Renvoyer le SMS de commande au client (avec le lien de confirmation) ?",
+    "sms_resent": "Envoyé ✅"
   },
   "sources": {
     "title": "Sources des commandes",

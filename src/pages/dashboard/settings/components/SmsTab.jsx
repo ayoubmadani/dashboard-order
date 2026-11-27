@@ -11,7 +11,7 @@ import { getAccessToken } from '../../../../services/access-token';
 
 // MD SMS: رسائل تأكيد الطلبات تُرسل من شريحة هاتف التاجر عبر تطبيق MD SMS (خطط مدفوعة)
 const VARS = ['{name}', '{store}', '{total}', '{product}', '{link}'];
-const SAMPLE = { '{name}': 'أحمد', '{store}': 'متجري', '{total}': '2 500', '{product}': 'ساعة يد', '{link}': 'mdstore.top/c/Ab3dEf7Gh9' };
+const SAMPLE = { '{name}': 'أحمد', '{store}': 'متجري', '{total}': '2 500', '{product}': 'ساعة يد', '{link}': 'https://babyshop.top/confirm/Ab3dEf7Gh9' };
 
 function Toggle({ checked, disabled, onChange, label }) {
   return (

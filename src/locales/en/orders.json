@@ -283,7 +283,10 @@
       "delay": "Late delivery",
       "duplicate": "Duplicate order",
       "other": "Other reason"
-    }
+    },
+    "sms_resend": "Resend SMS",
+    "sms_resend_confirm": "Resend the order SMS to the customer (with the confirmation link)?",
+    "sms_resent": "Sent ✅"
   },
   "sources": {
     "title": "Order sources",
