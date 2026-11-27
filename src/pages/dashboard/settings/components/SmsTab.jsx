@@ -10,8 +10,8 @@ import { baseURL } from '../../../../constents/const.';
 import { getAccessToken } from '../../../../services/access-token';
 
 // MD SMS: رسائل تأكيد الطلبات تُرسل من شريحة هاتف التاجر عبر تطبيق MD SMS (خطط مدفوعة)
-const VARS = ['{name}', '{store}', '{total}', '{product}'];
-const SAMPLE = { '{name}': 'أحمد', '{store}': 'متجري', '{total}': '2 500', '{product}': 'ساعة يد' };
+const VARS = ['{name}', '{store}', '{total}', '{product}', '{link}'];
+const SAMPLE = { '{name}': 'أحمد', '{store}': 'متجري', '{total}': '2 500', '{product}': 'ساعة يد', '{link}': 'mdstore.top/c/Ab3dEf7Gh9' };
 
 function Toggle({ checked, disabled, onChange, label }) {
   return (
@@ -31,7 +31,11 @@ function Toggle({ checked, disabled, onChange, label }) {
   );
 }
 
-const preview = (text) => VARS.reduce((s, v) => s.split(v).join(SAMPLE[v]), text);
+// الرابط ضروري: إن لم يكتبه التاجر يُضاف في آخر الرسالة (نفس قاعدة الـ API)
+const preview = (text) => VARS.reduce(
+  (s, v) => s.split(v).join(SAMPLE[v]),
+  text.includes('{link}') ? text : `${text} {link}`,
+);
 
 function StoreRow({ store, defaultTemplate, max, disabled, busy, onToggle, onSave, t }) {
   const [open, setOpen] = useState(false);
@@ -87,6 +91,7 @@ function StoreRow({ store, defaultTemplate, max, disabled, busy, onToggle, onSav
             ))}
             <span className="ms-auto text-[11px] text-gray-400">{text.length}/{max}</span>
           </div>
+          <p className="text-[11px] text-gray-500 dark:text-zinc-400">{t('sms_link_hint')}</p>
           <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-xs text-emerald-900 dark:text-emerald-200 whitespace-pre-line">
             <span className="block text-[10px] font-black opacity-70 mb-1">{t('sms_preview')}</span>
             {preview(text)}

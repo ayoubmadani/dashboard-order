@@ -159,6 +159,8 @@
   "sms_var_store": "Store name",
   "sms_var_total": "Total with shipping",
   "sms_var_product": "First product",
+  "sms_var_link": "Order confirmation link for the customer",
+  "sms_link_hint": "{link}: a page where the customer confirms, cancels (with a reason) or postpones (with a date) the order and finds your number. Added automatically if missing; the decision shows on the order with a note.",
   "sms_preview": "Preview",
   "sms_save": "Save",
   "sms_reset_text": "Default text",

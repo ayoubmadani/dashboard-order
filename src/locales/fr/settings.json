@@ -159,6 +159,8 @@
   "sms_var_store": "Nom de la boutique",
   "sms_var_total": "Montant avec livraison",
   "sms_var_product": "Premier produit",
+  "sms_var_link": "Lien de confirmation pour le client",
+  "sms_link_hint": "{link} : page où le client confirme, annule (avec motif) ou reporte (avec date) sa commande, et trouve votre numéro. Ajouté automatiquement s'il manque ; la décision apparaît dans la commande avec une note.",
   "sms_preview": "Aperçu",
   "sms_save": "Enregistrer",
   "sms_reset_text": "Texte par défaut",
