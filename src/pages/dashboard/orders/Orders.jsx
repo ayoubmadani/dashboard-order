@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import useConfirmationEnabled from '../../../hooks/useConfirmationEnabled';
 import { SourceBadge, SourceSelect, SourcesModal } from './notes/OrderSources';
-import { ConfirmedByBadge, ConfirmedByModal, ConfirmedBySelect } from './notes/ConfirmedBy';
+import { ConfirmedByBadge, ConfirmedByModal, ConfirmedViaMenu } from './notes/ConfirmedBy';
 import OrderQuotaCard from '../settings/components/OrderQuotaCard';
 import { ReasonModal } from './notes/OrderNotes';
 import { asksReason } from './notes/notes';
@@ -763,6 +763,15 @@ export default function Orders() {
   const [showSources, setShowSources] = useState(false);
   const [viaFilter, setViaFilter] = useState(''); // من أكّد: sms | merchant | team | agent | …
   const [showConfirmers, setShowConfirmers] = useState(false);
+  // قائمة «من أكّد» تحت تبويب «مؤكد» (مرور الفأرة / لمس)
+  const [viaMenu, setViaMenu] = useState(null); // DOMRect للزر
+  const viaMenuTimer = useRef(null);
+  const openViaMenu = (el) => { clearTimeout(viaMenuTimer.current); setViaMenu(el.getBoundingClientRect()); };
+  const hoverViaMenu = (inside) => {
+    clearTimeout(viaMenuTimer.current);
+    if (!inside) viaMenuTimer.current = setTimeout(() => setViaMenu(null), 180);
+  };
+  const closeViaMenu = useCallback(() => { clearTimeout(viaMenuTimer.current); setViaMenu(null); }, []);
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCart, setSelectedCart] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -1148,7 +1157,12 @@ export default function Orders() {
               return (
                 <button
                   key={tab.key || 'all'}
-                  onClick={() => setStatusFilter(tab.key)}
+                  onClick={() => { setStatusFilter(tab.key); if (tab.key !== 'confirmed') setViaFilter(''); }}
+                  {...(tab.key === 'confirmed' ? {
+                    'data-via-menu': true,
+                    onMouseEnter: (e) => openViaMenu(e.currentTarget),
+                    onMouseLeave: () => hoverViaMenu(false),
+                  } : {})}
                   className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                     active
                       ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/20'
@@ -1157,7 +1171,9 @@ export default function Orders() {
                 >
                   {tab.key && <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-white/80' : STATUS_DOT[tab.key]}`} />}
                   {tab.label}
+                  {tab.key === 'confirmed' && active && viaFilter && <span className="font-black">· {t(`confirmed_by.short.${viaFilter}`, t(`confirmed_by.via.${viaFilter}`))}</span>}
                   {active && <span className="text-[10px] font-black opacity-80">{total}</span>}
+                  {tab.key === 'confirmed' && <ChevronDown size={12} className="opacity-60 -me-1" />}
                 </button>
               );
             })}
@@ -1184,7 +1200,6 @@ export default function Orders() {
             ))}
           </div>
           <SourceSelect value={srcFilter} onChange={setSrcFilter} />
-          <ConfirmedBySelect value={viaFilter} onChange={setViaFilter} />
           </div>
         </div>
       </div>
@@ -1538,6 +1553,11 @@ export default function Orders() {
         />
       )}
       <ReasonModal change={reasonFor} onClose={() => setReasonFor(null)} />
+      {viaMenu && (
+        <ConfirmedViaMenu storeId={storeId} rect={viaMenu} value={viaFilter} onHover={hoverViaMenu} onClose={closeViaMenu}
+          params={{ isDigital: typeFilter === 'digital' ? true : typeFilter === 'physical' ? false : undefined }}
+          onPick={(k) => { setStatusFilter('confirmed'); setViaFilter(k); closeViaMenu(); }} />
+      )}
       {showConfirmers && <ConfirmedByModal storeId={storeId} onClose={() => setShowConfirmers(false)} onPick={(k) => { setViaFilter(k); setShowConfirmers(false); }} />}
       {showSources && <SourcesModal storeId={storeId} onClose={() => setShowSources(false)} onPick={(k) => { setSrcFilter(k); setShowSources(false); }} />}
       <Toaster position="top-center" richColors />

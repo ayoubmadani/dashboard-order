@@ -130,3 +130,47 @@ export function ConfirmedByModal({ storeId, onClose, onPick }) {
     </div>
   );
 }
+
+/**
+ * قائمة تبويب «مؤكد»: تنزل عند مرور الفأرة (أو اللمس في الهاتف) — من أكّد + العدد.
+ * موضعها ثابت (fixed) من مكان الزر لأن شريط التبويبات overflow-x يقصّ ما ينزل منه.
+ * rect = getBoundingClientRect للزر؛ params = { isDigital, channel } نفس فلاتر القائمة
+ */
+export function ConfirmedViaMenu({ storeId, rect, params, value, onPick, onClose, onHover }) {
+  const { t } = useTranslation('translation', { keyPrefix: 'orders' });
+  const [counts, setCounts] = useState(null);
+  useEffect(() => {
+    axios.get(`${baseURL}/orders/confirmed-counts/${storeId}`, { params, headers: { Authorization: `Bearer ${getAccessToken()}` } })
+      .then((r) => setCounts(r.data || {})).catch(() => setCounts({}));
+  }, [storeId, params?.isDigital, params?.channel]);
+  useEffect(() => {
+    const close = (e) => { if (!e.target.closest?.('[data-via-menu]')) onClose(); };
+    const onScroll = () => onClose();
+    document.addEventListener('pointerdown', close);
+    window.addEventListener('scroll', onScroll, true);
+    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('scroll', onScroll, true); };
+  }, [onClose]);
+
+  const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : null;
+  const rtl = document.dir === 'rtl' || document.documentElement.dir === 'rtl';
+  const style = { top: rect.bottom + 6, ...(rtl ? { right: Math.max(8, window.innerWidth - rect.right) } : { left: Math.max(8, rect.left) }) };
+  const item = (key, label, n) => (
+    <button key={key || 'all'} type="button" onClick={() => onPick(key)}
+      className={`w-full flex items-center justify-between gap-4 px-3 py-2 rounded-lg text-xs font-bold text-start ${value === key ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'text-gray-700 dark:text-zinc-200 hover:bg-gray-50 dark:hover:bg-zinc-800'}`}>
+      <span className="inline-flex items-center gap-2">
+        {key && <span className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[key] ?? COLORS.unknown }} />}{label}
+      </span>
+      <span className="tabular-nums text-gray-400">{n ?? ''}</span>
+    </button>
+  );
+
+  return (
+    <div data-via-menu onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)} style={style}
+      className="fixed z-[80] w-56 p-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 shadow-xl">
+      <p className="px-3 pt-1 pb-1.5 text-[10px] font-semibold text-gray-400">{t('confirmed_by.title')}</p>
+      {item('', t('confirmed_by.all'), total)}
+      {VIA_KEYS.map((k) => (counts && !counts[k] && value !== k ? null : item(k, t(`confirmed_by.via.${k}`, k), counts?.[k])))}
+      {!counts && <div className="flex justify-center py-2"><Loader2 size={14} className="animate-spin text-gray-400" /></div>}
+    </div>
+  );
+}
