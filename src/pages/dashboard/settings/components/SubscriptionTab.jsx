@@ -81,7 +81,7 @@ export default function SubscriptionTab() {
           transaction_id: `sub-${planId}-${Date.now()}`,
           value: finalPrice,
           currency: 'DZD',
-          items: [{ item_id: planId, item_name: plan?.name || 'Subscription Plan', item_category: 'subscription' }],
+          items: [{ item_id: planId, item_name: plan?.name || 'Subscription Plan', item_category: 'subscription', item_variant: interval }],
         });
       }
       setCouponCode(''); setCouponInfo(null); setCouponError('');

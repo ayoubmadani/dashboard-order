@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Cookies from 'js-cookie';
+import { track } from '../../../services/analytics';
 
 const AuthCallback = () => {
     const [searchParams] = useSearchParams();
@@ -15,6 +16,8 @@ const AuthCallback = () => {
             await new Promise(resolve => setTimeout(resolve, 500));
 
             if (tokenValue) {
+                // Google Analytics: حساب جديد عبر Google (الـ API يضيف new=1 عند الإنشاء)
+                if (searchParams.get('new') === '1') await track('sign_up', { method: 'google' });
                 // أول شيء عند تسجيل الدخول: حذف storeId القديم (قد يخص حساب آخر)
                 localStorage.removeItem('storeId');
                 // ينتقل إلى dashboard دائماً، سواء كان لدى المستخدم متجر أو لا

@@ -5,6 +5,7 @@ import { Gift, Loader2, Check, Sparkles } from 'lucide-react';
 import { baseURL } from '../constents/const.';
 import { getAccessToken } from '../services/access-token';
 import { clearPlanCache } from '../services/plan';
+import { track } from '../services/analytics';
 import { trialDismissKey } from '../services/trial';
 import { getPlanPrice, buildFeatureSummary, perMonth, planOffers, intervalsOf } from '../pages/dashboard/settings/components/utils';
 
@@ -48,6 +49,9 @@ export default function TrialOffer({ data: preset = null, onClose = null }) {
     setError('');
     try {
       await axios.post(`${baseURL}/subscription/trial`, { planId, interval: billing, autoRenew }, { headers: { Authorization: `Bearer ${getAccessToken()}` } });
+      // Google Analytics: بداية التجربة المجانية — ننتظر وصوله قبل إعادة التحميل
+      const tp = offer.plans.find((p) => p.id === planId);
+      await track('start_trial', { plan: tp?.name, interval: billing, value: getPlanPrice(tp, billing), currency: 'DZD' });
       clearPlanCache();
       try { localStorage.setItem(DISMISS_KEY, '1'); } catch { /* ignore */ }
       setDone(true);
@@ -67,6 +71,7 @@ export default function TrialOffer({ data: preset = null, onClose = null }) {
     setError('');
     try {
       await axios.post(`${baseURL}/subscription/subscribe`, { planId: offer.freePlan.id, interval: 'month' }, { headers: { Authorization: `Bearer ${getAccessToken()}` } });
+      await track('activate_free_plan');
       clearPlanCache();
       try { localStorage.setItem(DISMISS_KEY, '1'); } catch { /* ignore */ }
       setDone(true);

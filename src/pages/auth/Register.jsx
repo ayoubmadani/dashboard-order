@@ -1,3 +1,4 @@
+import { track } from '../../services/analytics';
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -40,6 +41,8 @@ const Register = () => {
             
 
             if (response.data.success) {
+                // Google Analytics: حساب جديد (بالبريد)
+                track('sign_up', { method: 'email' });
                 // التوجيه لصفحة التحقق من الكود (OTP) مع إرسال البريد في الرابط
                 navigate(`/auth/otp?email=${formData.email}`);
             }

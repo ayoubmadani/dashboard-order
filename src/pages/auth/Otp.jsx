@@ -1,3 +1,4 @@
+import { track } from '../../services/analytics';
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -58,6 +59,8 @@ const Otp = () => {
             
 
             if (response.data.success) {
+                // Google Analytics: البريد مؤكَّد = حساب حقيقي
+                track('email_verified');
                 // إذا كان التحقق لتفعيل الحساب بعد التسجيل:
                 navigate('/auth');
                 // أما إذا كان لنسيان كلمة المرور، فالتوجيه يكون لصفحة كلمة المرور الجديدة:

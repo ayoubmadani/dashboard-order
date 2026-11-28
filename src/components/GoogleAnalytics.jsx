@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { gaAllowedHost } from '../services/analytics';
 
 const GA_ID = import.meta.env.VITE_GA_ID;
 
@@ -12,7 +13,8 @@ export default function GoogleAnalytics() {
   const lastTrackedPath = useRef(null);
 
   useEffect(() => {
-    if (!GA_ID || lastTrackedPath.current !== null) return;
+    // النطاقات الحقيقية فقط (لا localhost / vercel.app / sbox)
+    if (!GA_ID || lastTrackedPath.current !== null || !gaAllowedHost()) return;
 
     const script = document.createElement('script');
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -27,7 +29,7 @@ export default function GoogleAnalytics() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!GA_ID || lastTrackedPath.current === null || lastTrackedPath.current === currentPath) return;
+    if (!GA_ID || !window.gtag || lastTrackedPath.current === null || lastTrackedPath.current === currentPath) return;
     lastTrackedPath.current = currentPath;
     window.gtag('event', 'page_view', { page_path: currentPath });
   }, [currentPath]);
