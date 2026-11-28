@@ -15,6 +15,7 @@ import { getAccessToken } from '../../../services/access-token';
 import axios from 'axios';
 import { baseURL } from '../../../constents/const.';
 import NoStoreState from '../../../components/NoStoreState';
+import GaReport from './GaReport';
 
 // ─────────────────────────────────────────────
 //  Constants
@@ -659,6 +660,9 @@ export default function Analytics() {
           )}
         </div>
       </div>
+
+      {/* ── Google Analytics (خاصية المتجر المختارة في الإعدادات) ── */}
+      <GaReport storeId={storeId} />
 
       {/* ── Footer ── */}
       <p className="text-center text-xs text-gray-400 dark:text-zinc-700 mt-6">

@@ -5,7 +5,6 @@
   "last_updated": "Last updated: {{time}}",
   "no_data": "No data available",
   "no_returns": "No returns found",
-
   "error": "Failed to fetch data. Check your server connection.",
   "no_store": "No store selected",
   "no_store_page": {
@@ -13,13 +12,11 @@
     "subtitle": "Create a store first to view statistics",
     "cta": "Create a store"
   },
-
   "range": {
     "week": "Week",
     "month": "Month",
     "year": "Year"
   },
-
   "stats": {
     "total_orders": "Total Orders",
     "today_orders": "{{count}} Today",
@@ -33,7 +30,6 @@
     "returned_sub": "{{count}} returns · {{amount}} DA this month",
     "trend": "{{pct}}% vs last week"
   },
-
   "chart": {
     "orders_revenue": "Orders & Revenue Growth",
     "orders": "Orders",
@@ -42,28 +38,25 @@
     "home": "Home",
     "office": "Office"
   },
-
   "status": {
     "title": "Order Status Distribution",
     "total": "Total {{count}} orders",
-    "pending":   "Pending",
-    "appl1":     "Confirm 1",
-    "appl2":     "Confirm 2",
-    "appl3":     "Confirm 3",
+    "pending": "Pending",
+    "appl1": "Confirm 1",
+    "appl2": "Confirm 2",
+    "appl3": "Confirm 3",
     "confirmed": "Confirmed",
-    "shipping":  "Delivery",
+    "shipping": "Delivery",
     "delivered": "Delivered",
     "cancelled": "Cancelled",
-    "returned":  "Returned",
+    "returned": "Returned",
     "postponed": "Postponed"
   },
-
   "products": {
     "title": "Top Selling Products",
     "orders_count": "{{count}} orders",
     "unknown": "Unknown Product"
   },
-
   "wilayas": {
     "title": "Top Ordering Wilayas",
     "subtitle": "Top 6 Wilayas",
@@ -71,14 +64,42 @@
     "orders_label": "Count",
     "wilaya_prefix": "Wilaya {{id}}"
   },
-
   "returned_wilayas": {
     "title": "Top Returning Wilayas",
     "total": "Total {{count}} returns"
   },
-
   "returned_phones": {
     "title": "Returners Phone Numbers",
     "total": "{{count}} returned orders"
-  }
+  },
+  "ga_title": "Google Analytics",
+  "ga_cta": "Connect Google Analytics to see your visitors, their sources and where they drop off before ordering.",
+  "ga_connect": "Connect",
+  "ga_realtime": "{{count}} on the store now",
+  "ga_range_7d": "7 days",
+  "ga_range_28d": "28 days",
+  "ga_range_90d": "90 days",
+  "ga_users": "Users",
+  "ga_new_users": "New users",
+  "ga_sessions": "Sessions",
+  "ga_views": "Page views",
+  "ga_engagement": "Engagement",
+  "ga_avg_time": "Avg. session",
+  "ga_daily": "Daily visitors",
+  "ga_funnel": "Purchase funnel",
+  "ga_funnel_hint": "Users at each step (event count in brackets).",
+  "ga_ev_view_item": "Viewed a product",
+  "ga_ev_add_to_cart": "Added to cart",
+  "ga_ev_begin_checkout": "Started checkout",
+  "ga_ev_purchase": "Ordered",
+  "ga_channels": "Traffic sources",
+  "ga_products": "Most viewed products",
+  "ga_pages": "Top pages",
+  "ga_cities": "Cities",
+  "ga_devices": "Devices",
+  "ga_dev_mobile": "Mobile",
+  "ga_dev_desktop": "Desktop",
+  "ga_dev_tablet": "Tablet",
+  "ga_no_data": "No data yet. After linking, allow 24–48 h.",
+  "ga_updated": "Updated {{time}} (every 15 min)"
 }

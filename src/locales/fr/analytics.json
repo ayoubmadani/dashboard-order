@@ -5,7 +5,6 @@
   "last_updated": "Dernière mise à jour: {{time}}",
   "no_data": "Aucune donnée",
   "no_returns": "Aucun retour",
-
   "error": "Échec de la récupération des données. Vérifiez la connexion au serveur.",
   "no_store": "Aucune boutique sélectionnée",
   "no_store_page": {
@@ -13,13 +12,11 @@
     "subtitle": "Créez d'abord une boutique pour voir les statistiques",
     "cta": "Créer une boutique"
   },
-
   "range": {
     "week": "Semaine",
     "month": "Mois",
     "year": "Année"
   },
-
   "stats": {
     "total_orders": "Total des Commandes",
     "today_orders": "{{count}} Aujourd'hui",
@@ -33,7 +30,6 @@
     "returned_sub": "{{count}} retours · {{amount}} DA ce mois",
     "trend": "{{pct}}% par rapport à la semaine passée"
   },
-
   "chart": {
     "orders_revenue": "Évolution des Commandes et Revenus",
     "orders": "Commandes",
@@ -42,28 +38,25 @@
     "home": "À Domicile",
     "office": "Au Bureau"
   },
-
   "status": {
     "title": "Répartition des Statuts",
     "total": "Total {{count}} commandes",
-    "pending":   "En attente",
-    "appl1":     "Confirm 1",
-    "appl2":     "Confirm 2",
-    "appl3":     "Confirm 3",
+    "pending": "En attente",
+    "appl1": "Confirm 1",
+    "appl2": "Confirm 2",
+    "appl3": "Confirm 3",
     "confirmed": "Confirmé",
-    "shipping":  "Livraison",
+    "shipping": "Livraison",
     "delivered": "Livré",
     "cancelled": "Annulé",
-    "returned":  "Retourné",
+    "returned": "Retourné",
     "postponed": "Reporté"
   },
-
   "products": {
     "title": "Produits les Plus Commandés",
     "orders_count": "{{count}} commandes",
     "unknown": "Produit inconnu"
   },
-
   "wilayas": {
     "title": "Wilayas les Plus Actives",
     "subtitle": "Top 6 Wilayas",
@@ -71,14 +64,42 @@
     "orders_label": "Nombre",
     "wilaya_prefix": "Wilaya {{id}}"
   },
-
   "returned_wilayas": {
     "title": "Wilayas avec le Plus de Retours",
     "total": "Total {{count}} retours"
   },
-
   "returned_phones": {
     "title": "Numéros des Clients Retourneurs",
     "total": "{{count}} commandes retournées"
-  }
+  },
+  "ga_title": "Google Analytics",
+  "ga_cta": "Connectez Google Analytics pour voir vos visiteurs, leurs sources et où ils s'arrêtent avant de commander.",
+  "ga_connect": "Connecter",
+  "ga_realtime": "{{count}} en ce moment",
+  "ga_range_7d": "7 j",
+  "ga_range_28d": "28 j",
+  "ga_range_90d": "90 j",
+  "ga_users": "Visiteurs",
+  "ga_new_users": "Nouveaux",
+  "ga_sessions": "Sessions",
+  "ga_views": "Pages vues",
+  "ga_engagement": "Engagement",
+  "ga_avg_time": "Durée moyenne",
+  "ga_daily": "Visiteurs par jour",
+  "ga_funnel": "Parcours d'achat",
+  "ga_funnel_hint": "Visiteurs à chaque étape (nombre d'événements entre parenthèses).",
+  "ga_ev_view_item": "Ont vu un produit",
+  "ga_ev_add_to_cart": "Ajout au panier",
+  "ga_ev_begin_checkout": "Commande commencée",
+  "ga_ev_purchase": "Ont commandé",
+  "ga_channels": "Sources",
+  "ga_products": "Produits les plus vus",
+  "ga_pages": "Pages les plus vues",
+  "ga_cities": "Villes",
+  "ga_devices": "Appareils",
+  "ga_dev_mobile": "Mobile",
+  "ga_dev_desktop": "Ordinateur",
+  "ga_dev_tablet": "Tablette",
+  "ga_no_data": "Pas encore de données. Après la liaison, comptez 24–48 h.",
+  "ga_updated": "Mis à jour {{time}} (toutes les 15 min)"
 }
