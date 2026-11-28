@@ -343,5 +343,48 @@
     "group_dup": "Duplicates (same phone and same product)",
     "group_other_open": "Other open orders from this phone (different product — not duplicates)",
     "group_device": "Same device, another phone (for information)"
+  },
+  "confirmed_by": {
+    "title": "Confirmed by",
+    "all": "All confirmers",
+    "button": "Who confirms",
+    "stats_title": "Who confirmed the orders",
+    "stats_hint": "Last person to confirm each order (by confirmation date) and the outcome",
+    "empty": "No confirmed orders in this period",
+    "h_who": "Confirmed by",
+    "h_confirmed": "Confirmed",
+    "h_delivered": "Delivered",
+    "h_returned": "Returned",
+    "h_in_progress": "In progress",
+    "h_rate": "Delivery rate",
+    "rate_tip": "Delivery rate = delivered ÷ (delivered + returned). Click a row to see its orders.",
+    "via": {
+      "sms": "Customer via SMS",
+      "merchant": "Merchant",
+      "team": "Team",
+      "agent": "Confirmation agent",
+      "sheet": "Google Sheet",
+      "admin": "Support",
+      "support": "Support",
+      "system": "System",
+      "unknown": "Unknown"
+    },
+    "short": {
+      "sms": "SMS",
+      "merchant": "You",
+      "team": "Team",
+      "agent": "Agent",
+      "sheet": "Sheet",
+      "admin": "Support",
+      "support": "Support",
+      "system": "System"
+    },
+    "actor": {
+      "sms": "Customer (SMS)",
+      "merchant": "Merchant",
+      "team": "Team",
+      "admin": "Support",
+      "support": "Support"
+    }
   }
 }

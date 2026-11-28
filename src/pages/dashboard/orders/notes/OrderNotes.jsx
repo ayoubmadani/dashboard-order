@@ -151,6 +151,7 @@ export function OrderNotesPanel({ orderId, reloadKey = 0 }) {
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500">
                     <span className="font-bold text-gray-700 dark:text-zinc-200">{n.authorName || '—'}</span>
                     {n.source === 'confirmation' && <span className="px-1.5 rounded bg-purple-50 dark:bg-purple-500/10 text-purple-600">{t('notes.confirmer')}</span>}
+                    {n.source !== 'confirmation' && n.actorType && n.actorType !== 'system' && <span className="px-1.5 rounded bg-gray-100 dark:bg-zinc-700 text-gray-600 dark:text-zinc-300">{t(`confirmed_by.actor.${n.actorType}`, n.actorType)}</span>}
                     {n.toStatus && <span>{n.fromStatus ? `${t(`status.${n.fromStatus}`, n.fromStatus)} ← ` : ''}{t(`status.${n.toStatus}`, n.toStatus)}</span>}
                     <span className="ms-auto" dir="ltr">{when(n.createdAt)}</span>
                   </div>

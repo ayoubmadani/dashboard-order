@@ -3,6 +3,7 @@ import { SourceBadge } from './notes/OrderSources';
 import HiddenOrderNotice from './HiddenOrderNotice';
 import { CustomerSignalCard } from './CustomerSignal';
 import { OrderNotesPanel, ReasonModal } from './notes/OrderNotes';
+import { ConfirmedByLine } from './notes/ConfirmedBy';
 import { asksReason } from './notes/notes';
 import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate, useLocation, useOutletContext } from 'react-router-dom';
@@ -1035,6 +1036,7 @@ export default function OrderEditPage({ isNew = false }) {
                     <select value={editedCart.status} onChange={e => handleGeneralChange('status', e.target.value)} className="w-full px-4 py-3 rounded-xl border-2 font-semibold text-sm outline-none dark:[color-scheme:dark]" style={{ borderColor: `${statusMeta.color}40`, color: statusMeta.color, backgroundColor: statusMeta.bg }}>
                       {statusOptions.map(o => <option key={o.value} value={o.value} className={OPTION_CLS}>{o.label}</option>)}
                     </select>
+                    <ConfirmedByLine order={originalCart ?? editedCart} />
                   </div>}
                 </div>
               </div>

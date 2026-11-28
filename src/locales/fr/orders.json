@@ -343,5 +343,48 @@
     "group_dup": "Doublons (même téléphone et même produit)",
     "group_other_open": "Autres commandes ouvertes de ce numéro (produit différent — pas des doublons)",
     "group_device": "Même appareil, autre numéro (pour information)"
+  },
+  "confirmed_by": {
+    "title": "Confirmée par",
+    "all": "Tous les confirmateurs",
+    "button": "Qui confirme",
+    "stats_title": "Qui a confirmé les commandes",
+    "stats_hint": "Dernier à avoir confirmé chaque commande (par date de confirmation) et son résultat",
+    "empty": "Aucune commande confirmée sur cette période",
+    "h_who": "Confirmée par",
+    "h_confirmed": "Confirmées",
+    "h_delivered": "Livrées",
+    "h_returned": "Retournées",
+    "h_in_progress": "En cours",
+    "h_rate": "Taux de livraison",
+    "rate_tip": "Taux de livraison = livrées ÷ (livrées + retournées). Cliquez sur une ligne pour voir ses commandes.",
+    "via": {
+      "sms": "Client par SMS",
+      "merchant": "Commerçant",
+      "team": "Équipe",
+      "agent": "Agent de confirmation",
+      "sheet": "Google Sheet",
+      "admin": "Support",
+      "support": "Support",
+      "system": "Système",
+      "unknown": "Inconnu"
+    },
+    "short": {
+      "sms": "SMS",
+      "merchant": "Vous",
+      "team": "Équipe",
+      "agent": "Agent",
+      "sheet": "Sheet",
+      "admin": "Support",
+      "support": "Support",
+      "system": "Système"
+    },
+    "actor": {
+      "sms": "Client (SMS)",
+      "merchant": "Commerçant",
+      "team": "Équipe",
+      "admin": "Support",
+      "support": "Support"
+    }
   }
 }
