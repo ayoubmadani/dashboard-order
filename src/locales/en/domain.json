@@ -40,5 +40,9 @@
     "store": "Store",
     "landing_page": "Landing page",
     "split_test": "A/B tests"
-  }
+  },
+  "primary_badge": "Primary",
+  "make_primary": "Make primary",
+  "primary_hint": "The primary domain is the one shown on Google. All your store domains keep working, but Google only indexes the primary one so your store isn't seen as duplicated.",
+  "primary_error": "Could not change the primary domain"
 }

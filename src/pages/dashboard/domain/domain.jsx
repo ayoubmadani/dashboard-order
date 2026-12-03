@@ -7,7 +7,7 @@ import {
 import axios from 'axios';
 import { baseURL } from '../../../constents/const.';
 import { getAccessToken } from '../../../services/access-token';
-import { Zap } from 'lucide-react';
+import { Zap, Star } from 'lucide-react';
 import NoStoreState from '../../../components/NoStoreState';
 
 // ─────────────────────────────────────────────
@@ -100,13 +100,27 @@ function DnsCard() {
   );
 }
 
+// الدومين الذي يفهرسه جوجل (نفس قاعدة الـ API: store/canonical-host.ts):
+// الذي اختاره التاجر ← أقدم دومين خاص مفعّل ← الدومين الفرعي
+const canBePrimary = (d) => d.isActive && !d.splitTestId && (d.scope || 'store') === 'store';
+function canonicalDomainId(domains) {
+  const eligible = domains.filter(canBePrimary);
+  const chosen = eligible.find((d) => d.isPrimary);
+  if (chosen) return chosen.id;
+  const custom = eligible
+    .filter((d) => !d.domain.endsWith('.mdstore.top'))
+    .sort((a, b) => new Date(a.createAt || 0) - new Date(b.createAt || 0))[0];
+  return (custom || eligible.find((d) => d.domain.endsWith('.mdstore.top')))?.id ?? null;
+}
+
 // ─────────────────────────────────────────────
 //  Domain Row
 // ─────────────────────────────────────────────
-function DomainRow({ domain, onDelete, onSync }) {
+function DomainRow({ domain, onDelete, onSync, isCanonical, onMakePrimary }) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'domain' });
   const [syncing, setSyncing] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [making, setMaking] = useState(false);
   const active = domain.isActive;
 
   const [copied, setCopied] = useState(false);
@@ -180,6 +194,15 @@ function DomainRow({ domain, onDelete, onSync }) {
           </span>
           {active && !isSub && <ShieldCheck size={11} className="text-emerald-500" />}
           {isSub && <Zap size={11} className="text-blue-500" />} {/* أيقونة إضافية للدومين الفرعي */}
+          {isCanonical && (
+            <span
+              title={t('primary_hint')}
+              className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-800"
+            >
+              <Star size={10} className="fill-current" />
+              {t('primary_badge')}
+            </span>
+          )}
           {domain.scope === 'landing_page' && (
             <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-800">
               <LayoutTemplate size={10} />
@@ -191,6 +214,17 @@ function DomainRow({ domain, onDelete, onSync }) {
 
       {/* Actions */}
       <div className="flex items-center gap-1.5 shrink-0">
+        {!isCanonical && canBePrimary(domain) && (
+          <button
+            onClick={async () => { setMaking(true); await onMakePrimary(domain.id); setMaking(false); }}
+            disabled={making}
+            title={t('primary_hint')}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 rounded-xl text-xs font-bold border border-amber-100 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-all disabled:opacity-50"
+          >
+            {making ? <Loader2 size={12} className="animate-spin" /> : <Star size={12} />}
+            <span className="hidden sm:inline">{t('make_primary')}</span>
+          </button>
+        )}
         {!isSub && ( // إخفاء زر الفحص للدومينات الفرعية لأنها دائماً مربوطة
           <button
             onClick={handleSync}
@@ -289,6 +323,18 @@ export default function Domain() {
       
     }
   };
+
+  /* ── الدومين الرئيسي (يفهرسه جوجل) ── */
+  const handleMakePrimary = async (id) => {
+    try {
+      const { data } = await axios.patch(`${baseURL}/domain/primary`, { storeId, domainId: id }, headers);
+      if (Array.isArray(data)) setDomains(data);
+      else setDomains(prev => prev.map(d => ({ ...d, isPrimary: d.id === id })));
+    } catch (err) {
+      alert(err?.response?.data?.message || t('primary_error'));
+    }
+  };
+  const canonicalId = canonicalDomainId(domains);
 
   // دومينات اختبارات A/B صنف مستقل عن صفحات الهبوط
   const scopeOf = (d) => (d.splitTestId ? 'split_test' : d.scope || 'store');
@@ -397,6 +443,8 @@ export default function Domain() {
                 domain={d}
                 onDelete={handleDelete}
                 onSync={handleSync}
+                isCanonical={d.id === canonicalId}
+                onMakePrimary={handleMakePrimary}
               />
             ))}
           </div>

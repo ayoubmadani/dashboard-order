@@ -40,5 +40,9 @@
     "store": "Boutique",
     "landing_page": "Page d'atterrissage",
     "split_test": "Tests A/B"
-  }
+  },
+  "primary_badge": "Principal",
+  "make_primary": "Définir comme principal",
+  "primary_hint": "Le domaine principal est celui qui apparaît sur Google. Tous les domaines de votre boutique restent actifs, mais Google n'indexe que le principal pour éviter le contenu dupliqué.",
+  "primary_error": "Impossible de changer le domaine principal"
 }
