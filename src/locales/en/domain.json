@@ -42,11 +42,9 @@
     "split_test": "A/B tests"
   },
   "primary_badge": "Primary",
-  "make_primary": "Make primary",
-  "primary_hint": "The primary domain is the one shown on Google. All your store domains keep working, but Google only indexes the primary one so your store isn't seen as duplicated.",
   "primary_error": "Could not change the primary domain",
   "primary_box_title": "Primary domain",
-  "primary_box_desc": "Your store opens on all its domains, but Google indexes only one — the primary — so your store isn't seen as duplicated. The primary domain can't be linked to a landing page or a product. Choose it with this button or next to any domain.",
+  "primary_box_desc": "Your store opens on all its domains, but Google indexes only one — the primary — so your store isn't seen as duplicated. The primary domain can't be linked to a landing page or a product.",
   "primary_current": "Current primary:",
   "primary_change": "Change primary",
   "primary_modal_title": "Choose the primary domain",

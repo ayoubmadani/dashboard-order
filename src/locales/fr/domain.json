@@ -42,11 +42,9 @@
     "split_test": "Tests A/B"
   },
   "primary_badge": "Principal",
-  "make_primary": "Définir comme principal",
-  "primary_hint": "Le domaine principal est celui qui apparaît sur Google. Tous les domaines de votre boutique restent actifs, mais Google n'indexe que le principal pour éviter le contenu dupliqué.",
   "primary_error": "Impossible de changer le domaine principal",
   "primary_box_title": "Domaine principal",
-  "primary_box_desc": "Votre boutique s'ouvre sur tous ses domaines, mais Google n'en indexe qu'un seul, le principal, pour éviter le contenu dupliqué. Le domaine principal ne peut pas être lié à une page d'atterrissage ou à un produit. Choisissez-le avec ce bouton ou à côté de n'importe quel domaine.",
+  "primary_box_desc": "Votre boutique s'ouvre sur tous ses domaines, mais Google n'en indexe qu'un seul, le principal, pour éviter le contenu dupliqué. Le domaine principal ne peut pas être lié à une page d'atterrissage ou à un produit.",
   "primary_current": "Principal actuel :",
   "primary_change": "Changer le principal",
   "primary_modal_title": "Choisir le domaine principal",

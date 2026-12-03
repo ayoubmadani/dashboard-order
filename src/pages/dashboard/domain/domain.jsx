@@ -194,11 +194,10 @@ function PrimaryDomainBox({ domains, onPick }) {
 // ─────────────────────────────────────────────
 //  Domain Row
 // ─────────────────────────────────────────────
-function DomainRow({ domain, onDelete, onSync, isCanonical, onMakePrimary }) {
+function DomainRow({ domain, onDelete, onSync }) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'domain' });
   const [syncing, setSyncing] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [making, setMaking] = useState(false);
   const active = domain.isActive;
 
   const [copied, setCopied] = useState(false);
@@ -272,15 +271,6 @@ function DomainRow({ domain, onDelete, onSync, isCanonical, onMakePrimary }) {
           </span>
           {active && !isSub && <ShieldCheck size={11} className="text-emerald-500" />}
           {isSub && <Zap size={11} className="text-blue-500" />} {/* أيقونة إضافية للدومين الفرعي */}
-          {isCanonical && (
-            <span
-              title={t('primary_hint')}
-              className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-800"
-            >
-              <Star size={10} className="fill-current" />
-              {t('primary_badge')}
-            </span>
-          )}
           {domain.scope === 'landing_page' && (
             <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-800">
               <LayoutTemplate size={10} />
@@ -292,17 +282,6 @@ function DomainRow({ domain, onDelete, onSync, isCanonical, onMakePrimary }) {
 
       {/* Actions */}
       <div className="flex items-center gap-1.5 shrink-0">
-        {!isCanonical && canBePrimary(domain) && (
-          <button
-            onClick={async () => { setMaking(true); await onMakePrimary(domain.id); setMaking(false); }}
-            disabled={making}
-            title={t('primary_hint')}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 rounded-xl text-xs font-bold border border-amber-100 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-all disabled:opacity-50"
-          >
-            {making ? <Loader2 size={12} className="animate-spin" /> : <Star size={12} />}
-            <span className="hidden sm:inline">{t('make_primary')}</span>
-          </button>
-        )}
         {!isSub && ( // إخفاء زر الفحص للدومينات الفرعية لأنها دائماً مربوطة
           <button
             onClick={handleSync}
@@ -528,8 +507,6 @@ export default function Domain() {
                 domain={d}
                 onDelete={handleDelete}
                 onSync={handleSync}
-                isCanonical={!!d.isCanonical}
-                onMakePrimary={handleMakePrimary}
               />
             ))}
           </div>
