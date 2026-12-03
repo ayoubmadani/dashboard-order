@@ -100,18 +100,9 @@ function DnsCard() {
   );
 }
 
-// الدومين الذي يفهرسه جوجل (نفس قاعدة الـ API: store/canonical-host.ts):
-// الذي اختاره التاجر ← أقدم دومين خاص مفعّل ← الدومين الفرعي
+// يمكن جعله رئيسياً: دومين متجر مفعّل (لا صفحة هبوط/منتج/اختبار A/B).
+// أيّها الرئيسي الآن (يفهرسه جوجل) يحدده الـ API: isCanonical في قائمة الدومينات.
 const canBePrimary = (d) => d.isActive && !d.splitTestId && (d.scope || 'store') === 'store';
-function canonicalDomainId(domains) {
-  const eligible = domains.filter(canBePrimary);
-  const chosen = eligible.find((d) => d.isPrimary);
-  if (chosen) return chosen.id;
-  const custom = eligible
-    .filter((d) => !d.domain.endsWith('.mdstore.top'))
-    .sort((a, b) => new Date(a.createAt || 0) - new Date(b.createAt || 0))[0];
-  return (custom || eligible.find((d) => d.domain.endsWith('.mdstore.top')))?.id ?? null;
-}
 
 // ─────────────────────────────────────────────
 //  Domain Row
@@ -267,13 +258,16 @@ export default function Domain() {
   const [domainLimit, setDomainLimit] = useState(null);
 
   /* ── Fetch ── */
+  // القائمة من الـ API (فيها isCanonical) — تُعاد بعد كل تغيير لأن الدومين الرئيسي قد يتغير معه
+  const reloadDomains = () =>
+    axios.get(`${baseURL}/domain/store/${storeId}`, headers)
+      .then(r => setDomains(Array.isArray(r.data) ? r.data : r.data.data ?? []))
+      .catch(console.error);
+
   useEffect(() => {
     if (!storeId) return;
     setLoading(true);
-    axios.get(`${baseURL}/domain/store/${storeId}`, headers)
-      .then(r => setDomains(Array.isArray(r.data) ? r.data : r.data.data ?? []))
-      .catch(console.error)
-      .finally(() => setLoading(false));
+    reloadDomains().finally(() => setLoading(false));
     // حدّ الخطة: كل دومينات المتجر (للمتجر ولصفحات الهبوط) تُحسب معاً
     axios.get(`${baseURL}/domain/limit/${storeId}`, headers)
       .then(r => setDomainLimit(r.data?.limit ?? null))
@@ -293,6 +287,7 @@ export default function Domain() {
       const { data } = await axios.post(`${baseURL}/domain`, { domain: val, storeId }, headers);
       setDomains(prev => [data, ...prev]);
       setInputDomain('');
+      reloadDomains();
     } catch (err) {
       setInputError(err?.response?.data?.message || t('add_error'));
     } finally {
@@ -304,8 +299,10 @@ export default function Domain() {
   const handleSync = async (id) => {
     try {
       const { data } = await axios.patch(`${baseURL}/domain/sync/${id}`, {}, headers);
-      if (data.isActive)
+      if (data.isActive) {
         setDomains(prev => prev.map(d => d.id === id ? { ...d, isActive: true } : d));
+        reloadDomains();
+      }
     } catch (err) { console.error(err); }
   };
 
@@ -318,6 +315,7 @@ export default function Domain() {
       await axios.post(`${baseURL}/domain/delete/${id}`, {storeId} , headers);
 
       setDomains(prev => prev.filter(d => d.id !== id));
+      reloadDomains();
     } catch (err) {
       alert(err.response.data.message);
       
@@ -329,12 +327,11 @@ export default function Domain() {
     try {
       const { data } = await axios.patch(`${baseURL}/domain/primary`, { storeId, domainId: id }, headers);
       if (Array.isArray(data)) setDomains(data);
-      else setDomains(prev => prev.map(d => ({ ...d, isPrimary: d.id === id })));
+      else reloadDomains();
     } catch (err) {
       alert(err?.response?.data?.message || t('primary_error'));
     }
   };
-  const canonicalId = canonicalDomainId(domains);
 
   // دومينات اختبارات A/B صنف مستقل عن صفحات الهبوط
   const scopeOf = (d) => (d.splitTestId ? 'split_test' : d.scope || 'store');
@@ -443,7 +440,7 @@ export default function Domain() {
                 domain={d}
                 onDelete={handleDelete}
                 onSync={handleSync}
-                isCanonical={d.id === canonicalId}
+                isCanonical={!!d.isCanonical}
                 onMakePrimary={handleMakePrimary}
               />
             ))}
