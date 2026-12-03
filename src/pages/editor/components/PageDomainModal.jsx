@@ -49,7 +49,8 @@ export default function PageDomainModal({ open, onClose, storeId, pageId, produc
   const assigned = productId
     ? domains.find((d) => d.scope === 'product' && d.productId === productId)
     : domains.find((d) => d.scope === 'landing_page' && d.builderPageId === pageId);
-  const available = domains.filter((d) => d.scope === 'store');
+  // الدومين الرئيسي (يفهرسه جوجل) لا يُربط بصفحة أو منتج — المتجر كان سيختفي من جوجل
+  const available = domains.filter((d) => d.scope === 'store' && !d.isCanonical);
 
   const handleAssign = async () => {
     if (!selected) return;

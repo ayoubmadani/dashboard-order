@@ -7,7 +7,7 @@ import {
 import axios from 'axios';
 import { baseURL } from '../../../constents/const.';
 import { getAccessToken } from '../../../services/access-token';
-import { Zap, Star } from 'lucide-react';
+import { Zap, Star, X } from 'lucide-react';
 import NoStoreState from '../../../components/NoStoreState';
 
 // ─────────────────────────────────────────────
@@ -103,6 +103,93 @@ function DnsCard() {
 // يمكن جعله رئيسياً: دومين متجر مفعّل (لا صفحة هبوط/منتج/اختبار A/B).
 // أيّها الرئيسي الآن (يفهرسه جوجل) يحدده الـ API: isCanonical في قائمة الدومينات.
 const canBePrimary = (d) => d.isActive && !d.splitTestId && (d.scope || 'store') === 'store';
+
+// ─────────────────────────────────────────────
+//  الدومين الرئيسي: صندوق شرح + نافذة الاختيار
+// ─────────────────────────────────────────────
+function PrimaryDomainBox({ domains, onPick }) {
+  const { t } = useTranslation('translation', { keyPrefix: 'domain' });
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(null);
+  const current = domains.find((d) => d.isCanonical);
+  const choices = domains.filter(canBePrimary);
+
+  const pick = async (id) => {
+    setSaving(id);
+    await onPick(id);
+    setSaving(null);
+    setOpen(false);
+  };
+
+  return (
+    <>
+      <div className="flex items-start gap-3 p-3.5 rounded-2xl border border-amber-100 dark:border-amber-900/40 bg-amber-50/60 dark:bg-amber-900/10">
+        <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
+          <Star size={15} className="text-amber-500 fill-current" />
+        </div>
+        <div className="flex-1 min-w-0 space-y-1">
+          <p className="text-xs font-black text-gray-800 dark:text-zinc-200">{t('primary_box_title')}</p>
+          <p className="text-[11px] leading-relaxed text-gray-600 dark:text-zinc-400">{t('primary_box_desc')}</p>
+          <p className="text-[11px] text-gray-500 dark:text-zinc-400">
+            {t('primary_current')}{' '}
+            <span dir="ltr" className="font-mono font-bold text-amber-700 dark:text-amber-400">{current?.domain || '—'}</span>
+          </p>
+        </div>
+        {choices.length > 1 && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-all"
+          >
+            {t('primary_change')}
+          </button>
+        )}
+      </div>
+
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onClick={() => setOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-zinc-800 p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-black text-gray-900 dark:text-white">{t('primary_modal_title')}</h3>
+                <p className="text-[11px] text-gray-500 dark:text-zinc-400 mt-1 leading-relaxed">{t('primary_modal_desc')}</p>
+              </div>
+              <button type="button" onClick={() => setOpen(false)} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-200" aria-label={t('close')}>
+                <X size={16} />
+              </button>
+            </div>
+            <div className="space-y-1.5 max-h-72 overflow-y-auto">
+              {choices.map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  disabled={!!saving || d.isCanonical}
+                  onClick={() => pick(d.id)}
+                  className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-start transition-all ${d.isCanonical
+                    ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20'
+                    : 'border-gray-100 dark:border-zinc-800 hover:border-amber-200 dark:hover:border-amber-800 hover:bg-amber-50/50 dark:hover:bg-amber-900/10'
+                    } disabled:cursor-default`}
+                >
+                  <span dir="ltr" className="font-mono text-sm font-bold text-gray-800 dark:text-zinc-200 truncate">{d.domain}</span>
+                  {saving === d.id
+                    ? <Loader2 size={14} className="animate-spin text-amber-500 shrink-0" />
+                    : d.isCanonical
+                      ? <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 shrink-0"><Star size={11} className="fill-current" />{t('primary_badge')}</span>
+                      : null}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
 
 // ─────────────────────────────────────────────
 //  Domain Row
@@ -396,6 +483,7 @@ export default function Domain() {
         </div>
         {inputError && <p className="text-xs text-red-500 font-medium">{inputError}</p>}
         {limitReached && !inputError && <p className="text-xs text-rose-500 font-medium">{t('limit_reached', { limit: domainLimit })}</p>}
+        {domains.length > 0 && <PrimaryDomainBox domains={domains} onPick={handleMakePrimary} />}
       </div>
 
       {/* ── Domain list ── */}
