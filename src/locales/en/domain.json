@@ -49,5 +49,6 @@
   "primary_change": "Change primary",
   "primary_modal_title": "Choose the primary domain",
   "primary_modal_desc": "This is the domain shown in Google results. Only active store domains are listed.",
-  "close": "Close"
+  "close": "Close",
+  "only_primary_title": "No domains other than the primary"
 }

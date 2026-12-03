@@ -132,7 +132,12 @@ function PrimaryDomainBox({ domains, onPick }) {
           <p className="text-[11px] leading-relaxed text-gray-600 dark:text-zinc-400">{t('primary_box_desc')}</p>
           <p className="text-[11px] text-gray-500 dark:text-zinc-400">
             {t('primary_current')}{' '}
-            <span dir="ltr" className="font-mono font-bold text-amber-700 dark:text-amber-400">{current?.domain || '—'}</span>
+            {current ? (
+              <a href={`https://${current.domain}`} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-flex items-center gap-1 font-mono font-bold text-amber-700 dark:text-amber-400 hover:underline">
+                {current.domain}
+                <ExternalLink size={11} />
+              </a>
+            ) : <span>—</span>}
           </p>
         </div>
         {choices.length > 1 && (
@@ -401,7 +406,9 @@ export default function Domain() {
 
   // دومينات اختبارات A/B صنف مستقل عن صفحات الهبوط
   const scopeOf = (d) => (d.splitTestId ? 'split_test' : d.scope || 'store');
-  const filteredDomains = domains.filter(d => scopeFilter === 'all' || scopeOf(d) === scopeFilter);
+  // الرئيسي يظهر في صندوقه وحده (فوق)، لا في القائمة
+  const listDomains = domains.filter(d => !d.isCanonical);
+  const filteredDomains = listDomains.filter(d => scopeFilter === 'all' || scopeOf(d) === scopeFilter);
 
   // ── Render ──────────────────────────────────
   if (!storeId) {
@@ -495,7 +502,7 @@ export default function Domain() {
           <div className="flex flex-col items-center justify-center py-14 border-2 border-dashed border-gray-200 dark:border-zinc-700 rounded-2xl text-center">
             <Globe size={36} className="text-gray-200 dark:text-zinc-700 mb-2" />
             <p className="text-sm font-bold text-gray-400 dark:text-zinc-600">
-              {domains.length === 0 ? t('empty_title') : t('no_match_title')}
+              {domains.length === 0 ? t('empty_title') : listDomains.length === 0 ? t('only_primary_title') : t('no_match_title')}
             </p>
             <p className="text-xs text-gray-300 dark:text-zinc-700 mt-0.5">{t('empty_desc')}</p>
           </div>

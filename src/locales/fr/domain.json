@@ -49,5 +49,6 @@
   "primary_change": "Changer le principal",
   "primary_modal_title": "Choisir le domaine principal",
   "primary_modal_desc": "C'est ce domaine qui apparaît dans les résultats Google. Seuls les domaines actifs de la boutique sont listés.",
-  "close": "Fermer"
+  "close": "Fermer",
+  "only_primary_title": "Aucun autre domaine que le principal"
 }
