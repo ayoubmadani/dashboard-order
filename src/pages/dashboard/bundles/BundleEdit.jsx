@@ -116,7 +116,7 @@ function OptionLabel({ name }) {
 function ProductOptions({ storeId, item, onChange }) {
   const { t } = useTranslation('translation', { keyPrefix: 'bundles' });
   const [details, setDetails] = useState(null); // null = يُحمَّل
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false); // مطوية افتراضياً
 
   useEffect(() => {
     let alive = true;
@@ -199,7 +199,7 @@ function ProductOptions({ storeId, item, onChange }) {
           })}
         </ul>
       )}
-      <p className="text-[11px] text-gray-400 mt-1.5">{t('options_hint')}</p>
+      {open && <p className="text-[11px] text-gray-400 mt-1.5">{t('options_hint')}</p>}
     </div>
   );
 }

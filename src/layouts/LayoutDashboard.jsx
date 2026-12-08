@@ -36,7 +36,7 @@ const getStoreGradient = (name) => {
 const matchesPath = (pathname, href) =>
     pathname === href || (href !== '/dashboard' && pathname.startsWith(`${href}/`));
 
-// العنصر الأدق فقط: /dashboard/theme/custom يضيء «ثيم خاص» وحده لا «القوالب» أيضاً
+// العنصر الأدق فقط: /dashboard/theme/custom يضيء «ثيم خاص» وحده لا «الثيمات» أيضاً
 const isItemActive = (pathname, href, allHrefs = []) =>
     matchesPath(pathname, href) &&
     !allHrefs.some((other) => other !== href && other.length > href.length && matchesPath(pathname, other));
@@ -260,7 +260,7 @@ export default function LayoutDashboard() {
                 ...(FEATURES.metaAds ? [{ name: t('nav.meta', 'إعلانات Meta'), href: '/dashboard/meta', icon: Megaphone, perm: 'product.crud' }] : []),
                 { name: t('nav.categories', 'التصنيفات'), href: '/dashboard/category', icon: Layers, perm: 'category.crud' },
                 { name: t('nav.products', 'المنتجات'), href: '/dashboard/products', icon: Box, perm: 'product.crud' },
-                { name: t('nav.bundles', 'الأطقم'), href: '/dashboard/bundles', icon: Gift, perm: 'product.crud' },
+                { name: t('nav.bundles', 'الباندلات'), href: '/dashboard/bundles', icon: Gift, perm: 'product.crud' },
                 { name: t('nav.inventory', 'المخزون'), href: '/dashboard/inventory', icon: Boxes, perm: 'product.crud' },
                 { name: t('nav.editor', 'محرر الصفحات'), href: '/dashboard/landing-pages', icon: LayoutTemplate, owner: true },
                 // «الدعوات» تبويب داخل الفريق: يظهر لغير المالك ما دامت عنده دعوة معلّقة
