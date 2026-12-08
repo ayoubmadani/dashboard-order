@@ -537,8 +537,10 @@ export const config = {
       <div dir={STORE_LANG === 'ar' ? 'rtl' : 'ltr'} style={{
         '--acc': /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(primary || '') ? primary : /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(sampleStore()?.design?.primaryColor || '') ? sampleStore().design.primaryColor : '#4f46e5', // فارغ = لون المتجر (كما في الثيم)
         fontFamily: `${font ? `'${font}', ` : ''}'IBM Plex Sans Arabic', system-ui, sans-serif`, minHeight: '100vh',
-        ...(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(background || '') ? { background } : {}),
-        ...(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(text || '') ? { color: text } : {}),
+        // دائماً خلفية ونص المتجر (فارغ = أبيض/داكن كالثيم) — وإلا يتسرّب الوضع الليلي للوحة (.dark body) للمعاينة
+        background: paletteOf({ background, text }).background,
+        color: paletteOf({ background, text }).text,
+        colorScheme: 'light',
         ...(Number(fontSize) > 0 ? { fontSize: `${fontSize}px` } : {}),
         ...(headingFont ? { '--font-h': `'${headingFont}', system-ui, sans-serif` } : {}),
       }}>
