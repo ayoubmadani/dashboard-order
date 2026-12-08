@@ -4,6 +4,12 @@ import { TOKEN_FIELDS, TOKEN_GROUPS } from '../core/schema/nodes.js'
 import Field from '../core/components/fields/Field.jsx'
 import { TEMPLATES } from '../core/schema/presets.js'
 import { STORE_LANG } from '../core/lib/i18n.js'
+import { paletteOf, contrast } from '../core/lib/palette.js'
+import { sampleStore } from '../core/lib/sampleStore.js'
+import { Lock } from 'lucide-react'
+
+// ألوان تُشتق من الخلفية: تغيير الخلفية يمسح القيم القديمة فتُحسب من جديد
+const DERIVED = ['surface', 'line', 'formBg', 'formText', 'fieldBg']
 
 const usePuck = createUsePuck()
 
@@ -15,8 +21,10 @@ export default function DesignPanel({ onTemplate, history, onRestore, status, on
   const dispatch = usePuck((s) => s.dispatch)
   const set = (key, value) => dispatch({
     type: 'setData',
-    data: (prev) => ({ root: { ...prev.root, props: { ...(prev.root?.props || {}), [key]: value } } }),
+    data: (prev) => ({ root: { ...prev.root, props: { ...(prev.root?.props || {}), ...(key === 'background' ? Object.fromEntries(DERIVED.map((k) => [k, ''])) : {}), [key]: value } } }),
   })
+  const pal = paletteOf(props, sampleStore()?.design?.primaryColor, sampleStore()?.design?.secondaryColor)
+  const ratio = contrast(pal.text, pal.background)
 
   return (
     <div dir={UI_DIR} className="mds-f space-y-5 px-3 pb-6 pt-2">
@@ -63,9 +71,20 @@ export default function DesignPanel({ onTemplate, history, onRestore, status, on
       {TOKEN_GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`dg-${g.id}`} className="space-y-3">
           <h3 id={`dg-${g.id}`} className="text-sm font-semibold text-gray-900">{ui(g.label)}</h3>
-          {TOKEN_FIELDS.filter((f) => f.group === g.id).map((f) => (
+          {TOKEN_FIELDS.filter((f) => f.group === g.id && !f.hidden && !f.locked).map((f) => (
             <Field key={f.key} field={f} value={props[f.key] ?? ''} onChange={(v) => set(f.key, v)} />
           ))}
+          {g.id === TOKEN_FIELDS.find((f) => f.key === 'text')?.group && ratio < 4.5 && (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">{ui('النص غير واضح على الخلفية (تباين {x} من 4.5 المطلوبة) — اختر نصاً أغمق أو خلفية أفتح. النشر ممنوع حتى يتضح.', { x: Math.round(ratio * 10) / 10 })}</p>
+          )}
+          {TOKEN_FIELDS.some((f) => f.group === g.id && f.locked) && (
+            <fieldset disabled className="space-y-3 opacity-60">
+              <legend className="flex items-center gap-1 text-[11px] text-gray-500"><Lock size={12} aria-hidden="true" />{ui('جزء من هوية الثيم — يتغير بتغيير القالب')}</legend>
+              {TOKEN_FIELDS.filter((f) => f.group === g.id && f.locked).map((f) => (
+                <Field key={f.key} field={f} value={props[f.key] ?? ''} onChange={() => {}} />
+              ))}
+            </fieldset>
+          )}
         </section>
       ))}
       {/* سجل النسخ المنشورة (آخر 10) — الاسترجاع يفتحها في المحرر، و«نشر» يظهرها للزبائن */}

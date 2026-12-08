@@ -15,11 +15,13 @@ import { FIXED_PAGES, newCustomPage, withFixedPages, templateSite as rawTemplate
 import { localizeSite, STORE_LANG, LANGS } from '../core/lib/i18n.js'
 import { setPreviewPage } from './CorePreviews.jsx'
 import { storeProducts, imageOf, sampleStore } from '../core/lib/sampleStore.js'
+import { rolesFromHex, contrastIssues } from '../core/lib/palette.js'
 import { themeEditable, templateOfTheme } from '../core/schema/themeTemplates.js'
 import PagesPanel from './PagesPanel.jsx'
 import DesignPanel from './DesignPanel.jsx'
 
-const templateSite = (id) => localizeSite(withFixedPages(rawTemplate(id)))
+// ألوان القوالب والملفات القديمة ← أدوار (تتبع ألوان المتجر)
+const templateSite = (id) => rolesFromHex(localizeSite(withFixedPages(rawTemplate(id))))
 const BETA = { ar: 'تجريبي', fr: 'Bêta', en: 'Beta' }[UI_LANG]
 const BACK = { ar: 'لوحة التحكم', fr: 'Tableau de bord', en: 'Dashboard' }[UI_LANG]
 const BETA_NOTE = {
@@ -50,6 +52,7 @@ function HeaderExtras() {
 
 const SLUG = 'mds-editable'
 const T = {
+  lowContrast: { ar: 'لم يُنشر: {n} موضع نصه غير واضح على خلفيته — غيّر لون النص أو الخلفية', fr: 'Non publié : {n} texte(s) peu lisible(s) sur leur fond — changez la couleur du texte ou du fond', en: 'Not published: {n} text(s) hard to read on their background — change the text or background color' },
   saving: { ar: 'جارٍ الحفظ…', fr: 'Enregistrement…', en: 'Saving…' },
   saved: { ar: 'المسودة محفوظة', fr: 'Brouillon enregistré', en: 'Draft saved' },
   failed: { ar: 'تعذّر الحفظ', fr: "Échec de l'enregistrement", en: 'Save failed' },
@@ -100,7 +103,7 @@ export default function DesignEditor({ storeId, api }) {
       if (LANGS.includes(s.lang) && s.lang !== STORE_LANG && !new URLSearchParams(window.location.search).get('lang')) {
         const u = new URL(window.location.href); u.searchParams.set('lang', s.lang); window.location.replace(u.toString()); return
       }
-      update(localizeSite(withFixedPages(s)))
+      update(rolesFromHex(localizeSite(withFixedPages(s))))
     }).catch(() => {}).finally(() => setReady(true))
   }, [])
   // الصفحة كلها باتجاه لغة الواجهة ما دام المحرر مفتوحاً
@@ -146,7 +149,7 @@ export default function DesignEditor({ storeId, api }) {
     const r = await fetch(`${apiUrl}/history/${id}`, { headers: api.headers() }).catch(() => null)
     if (!r || !r.ok) return
     const { site: s } = await r.json()
-    update(localizeSite(withFixedPages(s))); scheduleSave(); setVersion((v) => v + 1); setOut(tt('restored'))
+    update(rolesFromHex(localizeSite(withFixedPages(s)))); scheduleSave(); setVersion((v) => v + 1); setOut(tt('restored'))
   }
 
   const [page, setPage] = useState('home')
@@ -211,6 +214,9 @@ export default function DesignEditor({ storeId, api }) {
         onPublish={async (data) => {
           const s = fromPuck(data, siteRef.current, page)
           update(s); window.__lastSite = s
+          // فحص الوضوح: نص غير مقروء على خلفيته = لا نشر
+          const bad = contrastIssues(s, sampleStore()?.design?.primaryColor, sampleStore()?.design?.secondaryColor)
+          if (bad.length) { setOut(tt('lowContrast').replace('{n}', bad.length)); setTimeout(() => setOut(null), 7000); return }
           if (apiUrl && !status.active && !window.confirm(tt('firstPublish'))) return
           clearTimeout(timer.current); dirty.current = false
           if (apiUrl) {

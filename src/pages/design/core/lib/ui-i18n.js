@@ -15,6 +15,18 @@ export const UI_LANG = (() => {
 export const UI_DIR = UI_LANG === 'ar' ? 'rtl' : 'ltr'
 
 export const UI_DICT = {
+  "تلقائي": ["Auto", "Auto"],
+  "لون القالب": ["Couleur du modèle", "Template color"],
+  "الأساسي": ["Principale", "Primary"],
+  "الأساسي فاتح": ["Principale claire", "Primary light"],
+  "الأساسي غامق": ["Principale foncée", "Primary dark"],
+  "الثانوي": ["Secondaire", "Secondary"],
+  "البطاقات": ["Cartes", "Cards"],
+  "نص خافت": ["Texte atténué", "Muted text"],
+  "أبيض": ["Blanc", "White"],
+  "أسود": ["Noir", "Black"],
+  "جزء من هوية الثيم — يتغير بتغيير القالب": ["Fait partie de l'identité du thème — change avec le modèle", "Part of the theme's identity — changes with the template"],
+  "النص غير واضح على الخلفية (تباين {x} من 4.5 المطلوبة) — اختر نصاً أغمق أو خلفية أفتح. النشر ممنوع حتى يتضح.": ["Texte peu lisible sur le fond (contraste {x} sur 4,5 requis) — choisissez un texte plus foncé ou un fond plus clair. Publication bloquée.", "Text is hard to read on the background (contrast {x} of 4.5 required) — pick a darker text or lighter background. Publishing is blocked."],
   "تصميمك موقوف لأن ثيمه الأصلي لم يعد ضمن خطتك — وهو محفوظ، ويرجع تلقائياً عند تجديد الخطة.": ["Votre design est suspendu car son thème d'origine n'est plus inclus dans votre offre — il est conservé et revient automatiquement au renouvellement.", "Your design is paused because its original theme is no longer in your plan — it is kept and comes back automatically when you renew."],
   "أعد تصميمك المحفوظ": ["Rétablir votre design enregistré", "Bring back your saved design"],
   "الثيم الأصلي لهذا التصميم غير مشمول في خطتك — يمكنك التعديل والحفظ، والنشر يحتاج خطة تشمله.": ["Le thème d'origine de ce design n'est pas inclus dans votre offre — vous pouvez modifier et enregistrer ; la publication nécessite une offre qui l'inclut.", "This design's original theme isn't in your plan — you can edit and save; publishing needs a plan that includes it."],

@@ -27,10 +27,10 @@ export const TOKEN_FIELDS = [
   { key: 'secondary', group: 'colors', label: 'اللون الثانوي (الشارات)', type: 'color' },
   { key: 'background', group: 'colors', label: 'لون الخلفية', type: 'color' },
   { key: 'text', group: 'colors', label: 'لون النص', type: 'color' },
-  { key: 'surface', group: 'colors', label: 'لون البطاقات', type: 'color' },
-  { key: 'line', group: 'colors', label: 'لون الخطوط والإطارات', type: 'color' },
+  { key: 'surface', hidden: true, group: 'colors', label: 'لون البطاقات', type: 'color' },
+  { key: 'line', hidden: true, group: 'colors', label: 'لون الخطوط والإطارات', type: 'color' },
   {
-    key: 'font', group: 'type', label: 'الخط', type: 'select',
+    key: 'font', locked: true, group: 'type', label: 'الخط', type: 'select',
     options: [
       { value: '', label: 'خط الثيم' },
       { value: 'IBM Plex Sans Arabic', label: 'IBM Plex Sans Arabic' },
@@ -40,7 +40,7 @@ export const TOKEN_FIELDS = [
     ],
   },
   {
-    key: 'headingFont', group: 'type', label: 'خط العناوين', type: 'select',
+    key: 'headingFont', locked: true, group: 'type', label: 'خط العناوين', type: 'select',
     options: [
       { value: '', label: 'نفس خط النص' },
       { value: 'Unbounded', label: 'Unbounded (عريض)' },
@@ -51,11 +51,11 @@ export const TOKEN_FIELDS = [
   },
   { key: 'fontSize', group: 'type', label: 'حجم النص الأساسي', type: 'number', unit: 'px', min: 13, max: 20, step: 1 },
   {
-    key: 'headingWeight', group: 'type', label: 'سُمك العناوين', type: 'select',
+    key: 'headingWeight', locked: true, group: 'type', label: 'سُمك العناوين', type: 'select',
     options: [{ value: '', label: 'حسب الثيم' }, { value: '600', label: 'متوسط' }, { value: '700', label: 'عريض' }, { value: '800', label: 'عريض جداً' }],
   },
-  { key: 'radius', group: 'corners', label: 'استدارة البطاقات والأقسام', type: 'number', unit: 'px', min: 0, max: 32, step: 2 },
-  { key: 'btnRadius', group: 'corners', label: 'استدارة الأزرار', type: 'number', unit: 'px', min: 0, max: 40, step: 2 },
+  { key: 'radius', locked: true, group: 'corners', label: 'استدارة البطاقات والأقسام', type: 'number', unit: 'px', min: 0, max: 32, step: 2 },
+  { key: 'btnRadius', locked: true, group: 'corners', label: 'استدارة الأزرار', type: 'number', unit: 'px', min: 0, max: 40, step: 2 },
   // استمارة الطلب: صفحة المنتج والسلة والأطقم معاً — فارغ = نص/شكل الثيم
   { key: 'formTitle', group: 'form', label: 'عنوان الاستمارة', type: 'text', max: 60, placeholder: 'أدخل بيانات التسليم' },
   { key: 'formSub', group: 'form', label: 'النص تحت العنوان', type: 'text', max: 120, placeholder: 'سنتواصل معك هاتفياً لتأكيد طلبك' },
@@ -67,9 +67,9 @@ export const TOKEN_FIELDS = [
   { key: 'formDesign', group: 'form', label: 'تصميم الاستمارة', type: 'select', options: [{ value: '', label: 'بطاقة' }, { value: 'sharp', label: 'حادّ (زوايا مربعة وإطار سميك)' }, { value: 'soft', label: 'ناعم (حقول ممتلئة)' }, { value: 'minimal', label: 'بسيط (بلا بطاقة)' }] },
   { key: 'formList', group: 'form', label: 'حقول الاستمارة', type: 'formlist' },
   { key: 'formFields', group: 'form', label: 'شكل الحقول', type: 'select', options: [{ value: '', label: 'بإطار' }, { value: 'filled', label: 'ممتلئة' }, { value: 'line', label: 'خط سفلي فقط' }] },
-  { key: 'formBg', group: 'form', label: 'خلفية الاستمارة', type: 'color' },
-  { key: 'formText', group: 'form', label: 'نص الاستمارة', type: 'color' },
-  { key: 'fieldBg', group: 'form', label: 'خلفية الحقول', type: 'color' },
+  { key: 'formBg', hidden: true, group: 'form', label: 'خلفية الاستمارة', type: 'color' },
+  { key: 'formText', hidden: true, group: 'form', label: 'نص الاستمارة', type: 'color' },
+  { key: 'fieldBg', hidden: true, group: 'form', label: 'خلفية الحقول', type: 'color' },
   {
     key: 'density', group: 'space', label: 'المسافات', type: 'select',
     options: [
@@ -85,9 +85,9 @@ export const migrateTokens = (t = {}) => ({ ...t, ...(typeof t.radius === 'strin
 
 // ألوان عقدة واحدة فوق ألوان المتجر — في كل العقد. فارغ = ألوان المتجر
 export const STYLE_FIELDS = [
-  { key: 'bg', label: 'الخلفية', type: 'color' },
-  { key: 'fg', label: 'لون النص', type: 'color' },
-  { key: 'accent', label: 'لون الأزرار والعناوين', type: 'color' },
+  { key: 'bg', label: 'الخلفية', type: 'role' },
+  { key: 'fg', label: 'لون النص', type: 'role' },
+  { key: 'accent', label: 'لون الأزرار والعناوين', type: 'role' },
 ]
 const STYLE_DEFAULTS = Object.fromEntries(STYLE_FIELDS.map((f) => [f.key, '']))
 
@@ -165,7 +165,7 @@ export const NODE_TYPES = {
       { key: 'overlay', label: 'تعتيم صورة الخلفية (%)', type: 'number', min: 0, max: 90, step: 10, when: (st) => !!st.bgImage },
       { key: 'radius', label: 'استدارة الحواف', type: 'number', unit: 'px', min: 0, max: 200, step: 2 },
       { key: 'borderW', label: 'سُمك الإطار', type: 'number', unit: 'px', min: 0, max: 12, step: 1 },
-      { key: 'borderColor', label: 'لون الإطار', type: 'color', when: (st) => Number(st.borderW) > 0 },
+      { key: 'borderColor', label: 'لون الإطار', type: 'role', when: (st) => Number(st.borderW) > 0 },
     ],
     defaults: {
       direction: 'column', stackMobile: true, width: 'boxed', w: '', alignX: 'stretch', alignY: 'start',
@@ -442,9 +442,9 @@ export const NODE_TYPES = {
     fields: [
       { key: 'sticky', label: 'ثابت عند التمرير', type: 'toggle' },
       // ألوان الشريط العلوي (فارغ = ألوان الثيم)
-      { key: 'bg', label: 'خلفية الشريط', type: 'color', section: 'الألوان' },
-      { key: 'fg', label: 'لون النص والروابط', type: 'color' },
-      { key: 'accent', label: 'لون السلة والشارات', type: 'color' },
+      { key: 'bg', label: 'خلفية الشريط', type: 'role', section: 'الألوان' },
+      { key: 'fg', label: 'لون النص والروابط', type: 'role' },
+      { key: 'accent', label: 'لون السلة والشارات', type: 'role' },
     ],
     defaults: {
       sticky: true, bg: '', fg: '', accent: '',
@@ -461,8 +461,8 @@ export const NODE_TYPES = {
       { key: 'marquee', label: 'نص متحرك', type: 'select', when: (st) => st.show !== false, options: [{ value: 'none', label: 'ثابت' }, { value: 'rtl', label: 'من اليمين لليسار' }, { value: 'ltr', label: 'من اليسار لليمين' }] },
       { key: 'marqueeSpeed', label: 'سرعة الحركة (ثوانٍ لعبور الشريط)', type: 'number', min: 3, max: 60, step: 1, unit: 'ث', when: (st) => st.show !== false && (st.marquee === 'rtl' || st.marquee === 'ltr') },
       { key: 'marqueeRepeat', label: 'عدد النسخ على عرض الشريط', type: 'number', min: 1, max: 10, step: 1, when: (st) => st.show !== false && (st.marquee === 'rtl' || st.marquee === 'ltr') },
-      { key: 'bg', label: 'الخلفية', type: 'color', section: 'الألوان', when: (st) => st.show !== false },
-      { key: 'fg', label: 'لون النص', type: 'color', when: (st) => st.show !== false },
+      { key: 'bg', label: 'الخلفية', type: 'role', section: 'الألوان', when: (st) => st.show !== false },
+      { key: 'fg', label: 'لون النص', type: 'role', when: (st) => st.show !== false },
     ],
     defaults: { show: true, text: '', marquee: 'none', marqueeSpeed: 12, marqueeRepeat: 1, bg: '', fg: '' },
   },
@@ -471,9 +471,9 @@ export const NODE_TYPES = {
     label: 'الفوتر', icon: 'PanelBottom', fixed: true, container: true,
     fields: [
       // ألوان الفوتر (فارغ = ألوان الثيم)
-      { key: 'bg', label: 'خلفية الفوتر', type: 'color', section: 'الألوان' },
-      { key: 'fg', label: 'لون النص والروابط', type: 'color' },
-      { key: 'accent', label: 'لون علامة العناوين', type: 'color' },
+      { key: 'bg', label: 'خلفية الفوتر', type: 'role', section: 'الألوان' },
+      { key: 'fg', label: 'لون النص والروابط', type: 'role' },
+      { key: 'accent', label: 'لون علامة العناوين', type: 'role' },
     ],
     defaults: {
       bg: '', fg: '', accent: '',

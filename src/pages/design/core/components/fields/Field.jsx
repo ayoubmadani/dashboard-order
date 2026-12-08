@@ -6,6 +6,7 @@ import LinksField from './LinksField'
 import FormListField from './FormListField'
 import { NumberInput, SizeInput } from './NumberField'
 import { lucide } from '../../lib/icons'
+import RoleField from './RoleField'
 
 const base =
   'w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20'
@@ -59,6 +60,9 @@ export default function Field({ field: rawField, value, onChange }) {
             onChange={(e) => onChange(e.target.value)} />
         </div>
       )
+
+    case 'role':
+      return <RoleField field={field} value={value} onChange={onChange} />
 
     case 'color':
       return (

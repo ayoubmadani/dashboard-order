@@ -17,6 +17,11 @@ import { FOOTER_PRESETS, buildFooter } from '../core/schema/footers.js'
 import { lucide } from '../core/lib/icons.js'
 import { LAYOUT_CSS, boxStyle, colorStyle, contentStyle, px, safeImg } from '../core/lib/layout.js'
 import Field from '../core/components/fields/Field.jsx'
+import { createContext, useContext } from 'react'
+import { paletteOf, resolveProps } from '../core/lib/palette.js'
+// ألوان المتجر بالأدوار: root يحسبها، وكل عنصر يحوّل '@primary'… إلى لونه قبل الرسم
+const PaletteCtx = createContext(null)
+const useResolved = (props) => resolveProps(props, useContext(PaletteCtx))
 import { PRESET_PREFIX, nodeToItem } from './convert.js'
 
 const JUST = { start: 'flex-start', center: 'center', end: 'flex-end' }
@@ -344,7 +349,8 @@ function Shop({ kind, p = {}, title, n, cols = 4, round, hideTitle }) {
 }
 
 // كل عنصر هو نفسه ما يُسحب (inline + dragRef) بلا غلاف زائد
-const makeRender = (type) => function NodeRender(props) {
+const makeRender = (type) => function NodeRender(raw) {
+  const props = useResolved(raw)
   if (type === 'container') return <ContainerRender {...props} />
   const Render = RENDER[type]
   return <div ref={props.puck?.dragRef} className={hideClass(props._vis)} style={{ minWidth: 0 }}><Render {...props} /></div>
@@ -457,7 +463,7 @@ components.topbar = {
   defaultProps: { ...NODE_TYPES.topbar.defaults },
   resolveFields: resolveFieldsFor('topbar'),
   permissions: { drag: false, delete: false, duplicate: false },
-  render: (props) => <div ref={props.puck?.dragRef}>{SHARED_RENDER.topbar(props)}</div>,
+  render: function TopbarRender(raw) { const props = useResolved(raw); return <div ref={props.puck?.dragRef}>{SHARED_RENDER.topbar(props)}</div> },
 }
 ;['header', 'footer'].forEach((type) => {
   const def = NODE_TYPES[type]
@@ -485,11 +491,14 @@ components.topbar = {
       return { ...data, props: { ...data.props, ...built.settings, _preset: '', content: items } }
     },
     // الشريط «ثابت عند التمرير»: sticky على العنصر نفسه (أبوه = الصفحة كلها) مثل المتجر — شريط الإعلان فوقه يمرّ
-    render: (props) => (
-      <div ref={props.puck?.dragRef} className={type === 'header' && props.sticky !== false ? 'pk-sticky' : undefined}>
-        <Render {...props} />
-      </div>
-    ),
+    render: function ChromeRender(raw) {
+      const props = useResolved(raw)
+      return (
+        <div ref={props.puck?.dragRef} className={type === 'header' && props.sticky !== false ? 'pk-sticky' : undefined}>
+          <Render {...props} />
+        </div>
+      )
+    },
   }
 })
 
@@ -523,7 +532,8 @@ export const config = {
       _hideFooter: wrap({ key: '_hideFooter', label: ui('إخفاء الفوتر في هذه الصفحة'), type: 'toggle' }),
     },
     // المخفي في هذه الصفحة يبقى ظاهراً في المحرر لكن باهتاً
-    render: ({ children, primary, background, text, font, headingFont, fontSize, _hideHeader, _hideFooter }) => (
+    render: ({ children, primary, background, text, secondary, surface, font, headingFont, fontSize, _hideHeader, _hideFooter }) => (
+      <PaletteCtx.Provider value={paletteOf({ primary, background, text, secondary, surface }, sampleStore()?.design?.primaryColor, sampleStore()?.design?.secondaryColor)}>
       <div dir={STORE_LANG === 'ar' ? 'rtl' : 'ltr'} style={{
         '--acc': /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(primary || '') ? primary : /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(sampleStore()?.design?.primaryColor || '') ? sampleStore().design.primaryColor : '#4f46e5', // فارغ = لون المتجر (كما في الثيم)
         fontFamily: `${font ? `'${font}', ` : ''}'IBM Plex Sans Arabic', system-ui, sans-serif`, minHeight: '100vh',
@@ -546,6 +556,7 @@ export const config = {
           ${_hideFooter ? '[data-puck-component="footer"] { opacity: .35; }' : ''}`}</style>
         {children}
       </div>
+      </PaletteCtx.Provider>
     ),
   },
 }
