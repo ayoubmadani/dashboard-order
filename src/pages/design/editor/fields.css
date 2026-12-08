@@ -1,0 +1,8 @@
+/* داخل لوحة التحكم: Tailwind محمّل من index.css — هنا إعادة ضبط خفيفة لحقولنا فقط (.mds-f) */
+
+@layer base {
+  .mds-f, .mds-f * { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e4e4e7; }
+  .mds-f button { background: transparent; font: inherit; color: inherit; padding: 0; margin: 0; cursor: pointer; }
+  .mds-f input, .mds-f select, .mds-f textarea { font: inherit; margin: 0; }
+  .mds-f svg { display: block; }
+}

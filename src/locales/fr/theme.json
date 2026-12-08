@@ -130,5 +130,14 @@
     "note_products_empty": "Aucun produit pour l'instant",
     "note_categories_ok": "Catégories présentes",
     "note_categories_missing": "Aucune catégorie — l'accueil affiche les catégories"
+  },
+  "design": {
+    "title": "Créez votre boutique",
+    "beta": "Bêta",
+    "desc": "Concevez les pages de votre boutique par glisser-déposer : conteneurs, éléments, modèles prêts, en-tête et pied de page.",
+    "note": "Version bêta — fonctionne uniquement avec les thèmes convertis (Vitrine Couleurs, Style Urbain, Innovation Technologique) ; les autres suivront.",
+    "open": "Ouvrir l'éditeur",
+    "unsupported": "Votre thème actif n'est pas encore converti en conteneurs et éléments — activez un thème compatible (ex. « Vitrine Couleurs ») pour utiliser l'éditeur.",
+    "unsupportedShort": "Pas encore modifiable"
   }
 }

@@ -130,5 +130,14 @@
     "note_products_empty": "No products yet",
     "note_categories_ok": "Categories set",
     "note_categories_missing": "No categories — the home page shows categories"
+  },
+  "design": {
+    "title": "Design your store",
+    "beta": "Beta",
+    "desc": "Design your store pages with drag and drop: containers, elements, ready-made templates, header and footer.",
+    "note": "Beta — works only with converted themes (Color Showcase, Street Style, Tech Innovation); the rest are being converted.",
+    "open": "Open the editor",
+    "unsupported": "Your active theme hasn't been converted to containers and blocks yet — activate a supported theme (e.g. “Color Showcase”) to use the editor.",
+    "unsupportedShort": "Not editable yet"
   }
 }

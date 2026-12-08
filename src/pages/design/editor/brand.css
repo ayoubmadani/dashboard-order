@@ -1,0 +1,36 @@
+/* هوية المحرر = هوية لوحة تحكم MD Store (dashboard-order):
+   الأساسي نيلي #4f46e5 · خلفية رمادية فاتحة · بطاقات بيضاء بحواف رمادية · IBM Plex Sans Arabic */
+.mds-design {
+  /* سلّم «azure» في Puck (الأزرار، التحديد، الروابط) ← نيلي اللوحة */
+  --puck-color-azure-01: #1e1b4b;
+  --puck-color-azure-02: #312e81;
+  --puck-color-azure-03: #3730a3;
+  --puck-color-azure-04: #4f46e5;
+  --puck-color-azure-05: #6366f1;
+  --puck-color-azure-06: #818cf8;
+  --puck-color-azure-07: #a5b4fc;
+  --puck-color-azure-08: #c7d2fe;
+  --puck-color-azure-09: #e0e7ff;
+  --puck-color-azure-10: #eef2ff;
+  --puck-color-azure-11: #f5f7ff;
+  --puck-color-azure-12: #fafbff;
+  /* رمادي Puck ← رمادي اللوحة (gray) */
+  --puck-color-grey-01: #111827;
+  --puck-color-grey-02: #1f2937;
+  --puck-color-grey-03: #374151;
+  --puck-color-grey-04: #4b5563;
+  --puck-color-grey-05: #6b7280;
+  --puck-color-grey-06: #9ca3af;
+  --puck-color-grey-07: #d1d5db;
+  --puck-color-grey-08: #e5e7eb;
+  --puck-color-grey-09: #f3f4f6;
+  --puck-color-grey-10: #f3f4f6;
+  --puck-color-grey-11: #f9fafb;
+  --puck-color-grey-12: #fcfcfd;
+  --puck-font-family: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+/* شريط التمرير داخل المحرر فقط */
+
+/* شريط التمرير كما في اللوحة */
+.mds-design, .mds-design * { scrollbar-width: thin; scrollbar-color: #c7d2fe #f3f4f6; }
+.mds-design { height: 100vh; background: #f9fafb; color: #111827; font-family: var(--puck-font-family); }

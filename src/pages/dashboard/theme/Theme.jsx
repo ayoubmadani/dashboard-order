@@ -3,11 +3,12 @@ import { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast, Toaster } from 'sonner';
 import ActiveThemePanel from './ActiveThemePanel';
+import { themeEditable } from '../../design/core/schema/themeTemplates.js';
+import { Link } from 'react-router-dom';
 import {
   Loader2, Palette, LayoutGrid,
   ExternalLink, Download, CheckCircle2,
-  ChevronLeft, ChevronRight, Crown, X, Tag, AlertTriangle,
-} from 'lucide-react';
+  ChevronLeft, ChevronRight, Crown, X, Tag, AlertTriangle, Wand2 } from 'lucide-react';
 import { baseURL, storeURL } from '../../../constents/const.';
 import { getAccessToken } from '../../../services/access-token';
 import Loading from '../../../components/Loading';
@@ -446,6 +447,33 @@ export default function Theme() {
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="space-y-5 font-sans animate-in fade-in duration-500">
       <Toaster position="top-center" richColors />
+
+      {/* ── «صمّم متجرك» (Beta): محرر بالسحب والإفلات — يعمل مع ثيمه فقط ── */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl border border-indigo-100 dark:border-indigo-500/20 bg-gradient-to-l from-indigo-50 to-white dark:from-indigo-500/10 dark:to-zinc-900">
+        <div className="w-12 h-12 shrink-0 rounded-xl bg-indigo-600 text-white grid place-items-center"><Wand2 size={22} aria-hidden="true" /></div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="text-base font-bold text-gray-900 dark:text-white">{t('design.title')}</h2>
+            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 text-[11px] font-bold">{t('design.beta')}</span>
+          </div>
+          <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">{t('design.desc')}</p>
+          <p className="text-xs text-amber-700 dark:text-amber-300/80 mt-1">{t('design.note')}</p>
+          {(() => { const act = idActive && [...myTheme, ...planTheme, ...themes].find((x) => x?.id === idActive); return act && !themeEditable(act.slug) ? <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">{t('design.unsupported')}</p> : null; })()}
+        </div>
+        {(() => {
+          // الثيم المفعّل غير محوّل بعد إلى «حاويات وعناصر» ← لا يُفتح المحرر (ثيم «صمّم متجرك» مخفي فلا يُوجد في القوائم = يدعم)
+          const act = idActive && [...myTheme, ...planTheme, ...themes].find((x) => x?.id === idActive);
+          return act && !themeEditable(act.slug) ? (
+            <span className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400 text-sm font-bold" title={t('design.unsupported')}>
+              <Wand2 size={16} aria-hidden="true" />{t('design.unsupportedShort')}
+            </span>
+          ) : (
+            <Link to="/design" className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm">
+              <Wand2 size={16} aria-hidden="true" />{t('design.open')}
+            </Link>
+          );
+        })()}
+      </div>
 
       {/* ── الثيم المفعّل: ألوان المتجر (إن كان يتبعها) + ملاحظات ── */}
       {(() => {

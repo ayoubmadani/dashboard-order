@@ -45,6 +45,7 @@ import Plugins from './pages/dashboard/plugins/Plugins';
 import Messages from './pages/dashboard/messages/messages';
 import PagesList from './pages/editor/PagesList';
 import PageEditor from './pages/editor/PageEditor';
+import DesignPage from './pages/design/DesignPage'; // «صمّم متجرك» (Beta)
 import SelectLang from './halper/select-lang';
 import GoogleAnalytics from './components/GoogleAnalytics';
 import { FEATURES } from './utils/features';
@@ -160,6 +161,8 @@ const App = () => {
         {/* محرر الصفحات - شاشة كاملة بدون شريط تنقل لوحة التحكم */}
         <Route element={<ProtectedRouteDashboard />}>
           <Route path="/editor/:id" element={<PageEditor />} />
+          <Route path="/design" element={<DesignPage />} />
+          <Route path="/design/:storeId" element={<DesignPage />} />
         </Route>
 
 
