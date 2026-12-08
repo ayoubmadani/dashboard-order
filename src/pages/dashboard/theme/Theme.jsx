@@ -458,12 +458,12 @@ export default function Theme() {
           </div>
           <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">{t('design.desc')}</p>
           <p className="text-xs text-amber-700 dark:text-amber-300/80 mt-1">{t('design.note')}</p>
-          {(() => { const act = idActive && [...myTheme, ...planTheme, ...themes].find((x) => x?.id === idActive); return act && !themeEditable(act.slug) ? <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">{t('design.unsupported')}</p> : null; })()}
+          {(() => { const act = idActive && [...myTheme, ...planTheme, ...themes].find((x) => x?.id === idActive); return act && !themeEditable(act.slug) && storeData?.themeCopyKind !== 'design' ? <p className="text-xs text-gray-600 dark:text-zinc-400 mt-1">{t('design.unsupported')}</p> : null; })()}
         </div>
         {(() => {
           // الثيم المفعّل غير محوّل بعد إلى «حاويات وعناصر» ← لا يُفتح المحرر (ثيم «صمّم متجرك» مخفي فلا يُوجد في القوائم = يدعم)
           const act = idActive && [...myTheme, ...planTheme, ...themes].find((x) => x?.id === idActive);
-          return act && !themeEditable(act.slug) ? (
+          return act && !themeEditable(act.slug) && storeData?.themeCopyKind !== 'design' ? (
             <span className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400 text-sm font-bold" title={t('design.unsupported')}>
               <Wand2 size={16} aria-hidden="true" />{t('design.unsupportedShort')}
             </span>

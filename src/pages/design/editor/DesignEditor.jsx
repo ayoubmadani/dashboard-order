@@ -171,7 +171,8 @@ export default function DesignEditor({ storeId, api }) {
 
   if (!ready) return null
   // ثيم المتجر الحالي لم يتحوّل بعد إلى «حاويات وعناصر»: لا يُفتح في المحرر
-  if (apiUrl && !status.active && !themeEditable(status.currentSlug)) {
+  // status.editable: الـ API يعرف أيضاً ثيمات التصميم التي يصنعها الأدمن عبر MCP
+  if (apiUrl && !status.active && !status.editable && !themeEditable(status.currentSlug)) {
     const th = sampleStore()?.theme
     const name = (th && (th[`name_${UI_LANG}`] || th.name_ar)) || status.currentSlug
     const Arrow = UI_DIR === 'rtl' ? ArrowRight : ArrowLeft
