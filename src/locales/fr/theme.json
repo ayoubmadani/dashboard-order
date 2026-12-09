@@ -33,22 +33,5 @@
     "claude_title": "De zéro avec Claude",
     "claude_desc": "Connectez Claude à votre boutique : il conçoit un design unique à partir d’une conversation (style, couleurs, sections), selon votre plan.",
     "claude_btn": "Connecter Claude"
-  },
-  "code": {
-    "title": "Thème en code",
-    "desc": "Versions écrites en code par Claude pour votre boutique. Prévisualisez chaque version avec vos données avant de la publier.",
-    "empty": "Aucune version — demandez à Claude (connecté à votre boutique) d'écrire un thème en code.",
-    "not_in_plan": "Le « thème en code » n'est pas inclus dans votre offre.",
-    "upgrade": "Changer d'offre",
-    "live": "Publiée",
-    "preview": "Aperçu",
-    "publish": "Publier",
-    "confirm_publish": "Confirmer",
-    "published": "Version publiée — visible par vos clients",
-    "back_to_containers": "Revenir aux blocs",
-    "deactivated": "Votre boutique est revenue au design par blocs",
-    "note": "Une version n'est jamais modifiée : chaque changement demandé à Claude crée une nouvelle version. Les 10 dernières sont gardées.",
-    "error": "Opération impossible",
-    "current": "Thème en code"
   }
 }

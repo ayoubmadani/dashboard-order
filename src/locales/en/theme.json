@@ -33,22 +33,5 @@
     "claude_title": "From scratch with Claude",
     "claude_desc": "Connect Claude to your store and it designs a unique store from a conversation (style, colors, sections), as your plan allows.",
     "claude_btn": "Connect Claude"
-  },
-  "code": {
-    "title": "Code theme",
-    "desc": "Versions Claude wrote in code for your store. Preview each one with your store's data before publishing.",
-    "empty": "No versions yet — ask Claude (connected to your store) to write a code theme.",
-    "not_in_plan": "Code themes are not included in your current plan.",
-    "upgrade": "Upgrade plan",
-    "live": "Live",
-    "preview": "Preview",
-    "publish": "Publish",
-    "confirm_publish": "Confirm publish",
-    "published": "Version published — customers see it now",
-    "back_to_containers": "Back to blocks",
-    "deactivated": "Your store is back on the blocks design",
-    "note": "A version is never edited: every change you ask Claude for becomes a new version. The last 10 are kept.",
-    "error": "Could not complete the action",
-    "current": "Code theme"
   }
 }

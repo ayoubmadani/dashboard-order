@@ -1,5 +1,5 @@
 // «تصميم متجري»: ثيم واحد (Vitrine Couleurs) + محرر «صمّم متجرك» + الإنشاء من الصفر مع Claude.
-// قرار 2026-12-09: معرض الثيمات وشراؤها والثيم الخاص أُلغيت. + «ثيم بالكود» (نسخ Claude: معاينة، نشر، رجوع للحاويات).
+// قرار 2026-12-09: معرض الثيمات وشراؤها والثيم الخاص أُلغيت.
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,6 @@ import { CheckCircle2, Loader2, Palette, RotateCcw, Sparkles, Wand2 } from 'luci
 import { baseURL } from '../../../constents/const.';
 import { getAccessToken } from '../../../services/access-token';
 import Loading from '../../../components/Loading';
-import CodeThemeCard from './CodeThemeCard';
 
 export const VITRINE_SLUG = 'ecom-color-showcase-theme';
 
@@ -42,7 +41,6 @@ export default function Theme() {
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const custom = store?.themeCopyKind === 'design';
-  const codeLive = store?.themeCopyKind === 'codetheme';
   const onVitrine = !!vitrine && store?.themeId === vitrine.id;
 
   const useVitrine = async () => {
@@ -61,7 +59,7 @@ export default function Theme() {
 
   if (loading) return <Loading />;
 
-  const current = codeLive ? t('code.current') : custom ? t('studio.current_custom') : onVitrine ? t('studio.current_vitrine') : t('studio.current_default');
+  const current = custom ? t('studio.current_custom') : onVitrine ? t('studio.current_vitrine') : t('studio.current_default');
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="space-y-5 font-sans animate-in fade-in duration-500">
@@ -91,7 +89,7 @@ export default function Theme() {
             <h3 className="font-bold text-gray-900 dark:text-white">{t('studio.vitrine_title')}</h3>
           </div>
           <p className="text-sm text-gray-500 dark:text-zinc-400 flex-1">{t('studio.vitrine_desc')}</p>
-          {onVitrine && !custom && !codeLive ? (
+          {onVitrine && !custom ? (
             <span className="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 size={16} aria-hidden="true" />{t('studio.in_use')}
             </span>
@@ -118,8 +116,6 @@ export default function Theme() {
           </Link>
         </div>
       </div>
-
-      <CodeThemeCard storeId={storeId} onChanged={load} />
     </div>
   );
 }
