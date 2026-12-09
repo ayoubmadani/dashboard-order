@@ -9,12 +9,13 @@ import { getAccessToken } from '../../services/access-token';
 import Loading from '../../components/Loading';
 
 const DesignEditor = lazy(() => import('./editor/DesignEditor.jsx'));
+const LiveView = lazy(() => import('./editor/LiveView.jsx')); // «شاهد متجرك يُبنى»
 import { setSampleStore } from './core/lib/sampleStore';
 const LANGS = ['ar', 'fr', 'en'];
 // تطوير فقط: ?domain=… = بيانات متجر عامة بلا حساب ← المحرر يعمل على ملف التطوير المحلي
 const devDomainOf = () => (import.meta.env.DEV ? new URLSearchParams(window.location.search).get('domain') : null);
 
-export default function DesignPage() {
+export default function DesignPage({ live = false }) {
   const { i18n } = useTranslation();
   const params = useParams();
   const storeId = params.storeId || localStorage.getItem('storeId');
@@ -52,7 +53,9 @@ export default function DesignPage() {
   return (
     <div className="mds-design">
       <Suspense fallback={<Loading />}>
-        <DesignEditor store={store} storeId={storeId} api={devDomainOf() ? null : { base: baseURL, headers: () => ({ Authorization: `Bearer ${getAccessToken()}` }) }} />
+        {live
+          ? <LiveView storeId={storeId} api={{ base: baseURL, headers: () => ({ Authorization: `Bearer ${getAccessToken()}` }) }} />
+          : <DesignEditor store={store} storeId={storeId} api={devDomainOf() ? null : { base: baseURL, headers: () => ({ Authorization: `Bearer ${getAccessToken()}` }) }} />}
       </Suspense>
     </div>
   );

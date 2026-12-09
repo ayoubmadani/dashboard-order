@@ -22,7 +22,10 @@ const AuthCallback = () => {
                 localStorage.removeItem('storeId');
                 // ينتقل إلى dashboard دائماً، سواء كان لدى المستخدم متجر أو لا
                 Cookies.set('access_token', tokenValue, { expires: 7, path: '/' });
-                navigate('/dashboard');
+                // رجوع لصفحة «ربط Claude» إن بدأ الربط قبل تسجيل الدخول
+                const back = sessionStorage.getItem('after_login');
+                sessionStorage.removeItem('after_login');
+                navigate(back && /^\/(connect|live)\//.test(back) ? back : '/dashboard');
             } else {
                 console.error("Login failed or no token provided:", errorValue);
                 // navigate('/auth/login');

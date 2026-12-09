@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import {
     Home, Settings, BarChart3, Menu, X, Plus, Store, Box, Layers, ShoppingCart, Truck, PhoneCall,
     LogOut, Sun, Moon, Palette, Wallet, Code2, Globe, MessageSquareText,
-    LayoutTemplate, Languages, ChevronsUpDown, ChevronDown, Check, Sparkles, Search, Users, Boxes,
+    LayoutTemplate, Languages, ChevronsUpDown, ChevronDown, Check, Search, Users, Boxes,
   ShoppingBasket,
   Megaphone,
   Puzzle,
@@ -36,7 +36,7 @@ const getStoreGradient = (name) => {
 const matchesPath = (pathname, href) =>
     pathname === href || (href !== '/dashboard' && pathname.startsWith(`${href}/`));
 
-// العنصر الأدق فقط: /dashboard/theme/custom يضيء «ثيم خاص» وحده لا «الثيمات» أيضاً
+// العنصر الأدق فقط: رابط أطول يطابق المسار يضيء وحده لا الأقصر أيضاً
 const isItemActive = (pathname, href, allHrefs = []) =>
     matchesPath(pathname, href) &&
     !allHrefs.some((other) => other !== href && other.length > href.length && matchesPath(pathname, other));
@@ -254,8 +254,7 @@ export default function LayoutDashboard() {
             items: [
                 { name: t('nav.stores', 'المتجر'), href: '/dashboard/store', icon: Store, perm: 'store.update' },
                 { name: t('nav.domain', 'الدومين'), href: '/dashboard/domain', icon: Globe, perm: 'domain.crud' },
-                { name: t('nav.theme', 'الثيم'), href: '/dashboard/theme', icon: Palette, owner: true },
-                { name: t('nav.custom_theme', 'ثيم خاص'), href: '/dashboard/theme/custom', icon: Sparkles, owner: true },
+                { name: t('nav.theme', 'تصميم متجري'), href: '/dashboard/theme', icon: Palette, owner: true },
                 { name: t('nav.pixels', 'بيكسل'), href: '/dashboard/pixels', icon: Code2, owner: true },
                 ...(FEATURES.metaAds ? [{ name: t('nav.meta', 'إعلانات Meta'), href: '/dashboard/meta', icon: Megaphone, perm: 'product.crud' }] : []),
                 { name: t('nav.categories', 'التصنيفات'), href: '/dashboard/category', icon: Layers, perm: 'category.crud' },

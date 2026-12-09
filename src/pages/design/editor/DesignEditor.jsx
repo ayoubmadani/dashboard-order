@@ -166,7 +166,14 @@ export default function DesignEditor({ storeId, api }) {
   const addPage = (slug, title) => { update({ ...siteRef.current, pages: { ...siteRef.current.pages, [slug]: newCustomPage(title) } }); setPage(slug) }
   const deletePage = (slug) => {
     const { [slug]: _, ...pages } = siteRef.current.pages
-    update({ ...siteRef.current, pages }); setPage('home')
+    const { homePage, ...rest } = siteRef.current
+    update({ ...rest, ...(homePage && homePage !== slug ? { homePage } : {}), pages }); setPage('home') // حذف الصفحة الرئيسية ← ترجع الرئيسية العادية
+  }
+  // الرابط / يعرض صفحة من صفحات التاجر ('home' = الرئيسية العادية)
+  const setHome = (slug) => {
+    const { homePage: _h, ...rest } = siteRef.current
+    update(slug && slug !== 'home' ? { ...rest, homePage: slug } : rest)
+    scheduleSave()
   }
 
   if (!ready) return null
@@ -206,7 +213,7 @@ export default function DesignEditor({ storeId, api }) {
             name: 'pages',
             label: TAB_LABELS.pages,
             icon: <Files />,
-            render: () => <div className="pt-2"><PagesPanel site={siteRef.current} page={page} onSelect={selectFromTab} onAdd={(slug, title) => { setTab('pages'); addPage(slug, title) }} onDelete={(slug) => { setTab('pages'); deletePage(slug) }} /></div>,
+            render: () => <div className="pt-2"><PagesPanel site={siteRef.current} page={page} onSelect={selectFromTab} onAdd={(slug, title) => { setTab('pages'); addPage(slug, title) }} onDelete={(slug) => { setTab('pages'); deletePage(slug) }} onSetHome={setHome} /></div>,
           },
           { name: 'design', label: TAB_LABELS.design, icon: <Palette />, render: () => <DesignPanel onTemplate={applyTemplate} history={apiUrl ? history : null} onRestore={restore} status={apiUrl ? status : null} onRevert={revert} onRestoreCopy={restoreCopy} /> },
         ]}

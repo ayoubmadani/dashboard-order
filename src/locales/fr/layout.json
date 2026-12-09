@@ -2,7 +2,7 @@
   "nav": {
     "home": "Accueil",
     "stores": "Boutique",
-    "theme": "Thèmes",
+    "theme": "Design de la boutique",
     "categories": "Catégories",
     "products": "Produits",
     "landing": "Page de vente",
@@ -18,7 +18,6 @@
     "domain": "domaine",
     "messages": "messages",
     "editor": "Éditeur de pages",
-    "custom_theme": "Thème personnalisé",
     "group_store": "Gestion de la boutique",
     "group_sales": "Ventes",
     "group_analytics": "Statistiques & Support",

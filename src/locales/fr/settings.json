@@ -270,5 +270,13 @@
   "ga_err_denied": "Connexion annulée dans la fenêtre Google.",
   "ga_err_scope": "Autorisez l'accès Google Analytics dans la fenêtre Google, puis réessayez.",
   "ga_err_state": "Délai expiré, réessayez.",
-  "ga_err_google": "Échec de la connexion à Google, réessayez."
+  "ga_err_google": "Échec de la connexion à Google, réessayez.",
+  "apikeys_oauth_title": "Connecter Claude en un clic (sans clé)",
+  "apikeys_oauth_steps": [
+    "Copiez le lien ci-dessous.",
+    "Ouvrez Claude → Paramètres → Connecteurs → « Ajouter un connecteur personnalisé », collez le lien avec le nom MD Store.",
+    "Cliquez « Connecter », puis « Autoriser » sur la page qui s’ouvre — c’est tout."
+  ],
+  "apikeys_oauth_open": "Ouvrir les connecteurs Claude",
+  "apikeys_oauth_or": "Ou créez une clé ci-dessous et ajoutez-la à la fin du lien (autres outils)."
 }

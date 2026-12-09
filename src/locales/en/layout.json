@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "stores": "Store",
-    "theme": "Themes",
+    "theme": "Store design",
     "categories": "Categories",
     "products": "Products",
     "landing": "Landing Page",
@@ -18,7 +18,6 @@
     "domain": "domain",
     "messages": "messages",
     "editor": "Page Editor",
-    "custom_theme": "Custom theme",
     "group_store": "Store Management",
     "group_sales": "Sales",
     "group_analytics": "Analytics & Support",

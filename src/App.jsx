@@ -29,7 +29,6 @@ import OtpForgotPassword from './pages/auth/OtpForgotPassworde';
 import EditProduct from './pages/dashboard/products/edit';
 import ShowProduct from './pages/dashboard/products/Show';
 import Theme from './pages/dashboard/theme/Theme';
-import CustomTheme from './pages/dashboard/theme/CustomTheme';
 import Wallet from './pages/dashboard/wallet/wallet';
 import Inventory from './pages/dashboard/inventory/Inventory';
 import Bundles from './pages/dashboard/bundles/Bundles';
@@ -40,6 +39,8 @@ import Pixels from './pages/dashboard/pixels/pixels';
 import Domain from './pages/dashboard/domain/domain';
 import Title from './halper/title';
 import OrderEditPage from './pages/dashboard/orders/OrderEditPage';
+import UploadPage from './pages/upload/UploadPage';
+import ConnectClaude from './pages/connect/ConnectClaude';
 import Confirmation from './pages/dashboard/confirmation/Confirmation';
 import Plugins from './pages/dashboard/plugins/Plugins';
 import Messages from './pages/dashboard/messages/messages';
@@ -99,7 +100,7 @@ const App = () => {
 
             <Route path='theme'>
               <Route index element={<Theme />} />
-              <Route path='custom' element={<CustomTheme />} />
+              <Route path='custom' element={<Navigate to='/dashboard/theme' replace />} />
             </Route>
           
 
@@ -163,6 +164,9 @@ const App = () => {
           <Route path="/editor/:id" element={<PageEditor />} />
           <Route path="/design" element={<DesignPage />} />
           <Route path="/design/:storeId" element={<DesignPage />} />
+          <Route path="/live/:storeId" element={<DesignPage live />} />
+          {/* ربط Claude بزر (OAuth): صفحة «سماح» */}
+          <Route path="/connect/claude" element={<ConnectClaude />} />
         </Route>
 
 
@@ -181,6 +185,9 @@ const App = () => {
         </Route>
 
         <Route path="auth/callback" element={<AuthCallback />} />
+
+        {/* رفع الصور برابط مؤقت من Claude — عام، بلا تسجيل دخول */}
+        <Route path="/upload/:token" element={<UploadPage />} />
 
         <Route path='select-lang/:lang' element={<SelectLang />} />
       </Routes>

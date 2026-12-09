@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, Eye, EyeOff, KeyRound, Loader2 } from 'lucide-react';
+import { Check, Copy, ExternalLink, Eye, EyeOff, KeyRound, Loader2, Sparkles } from 'lucide-react';
 import axios from 'axios';
 import { baseURL } from '../../../../constents/const.';
 import { getAccessToken } from '../../../../services/access-token';
@@ -94,6 +94,26 @@ export default function ApiKeysTab() {
       <div className="border-b border-gray-100 dark:border-zinc-800 pb-4 space-y-2">
         <h3 className="text-base font-black dark:text-white">{t('apikeys_title')}</h3>
         <p className="text-xs text-gray-500 dark:text-zinc-400 leading-relaxed">{t('apikeys_hint')}</p>
+      </div>
+
+      {/* ربط Claude بزر (OAuth): رابط ثابت بلا مفتاح — Claude يفتح صفحة «سماح» */}
+      <div className="rounded-2xl border border-violet-200 dark:border-violet-900 bg-violet-50/60 dark:bg-violet-950/30 p-5 space-y-3">
+        <p className="flex items-center gap-2 text-sm font-black dark:text-white"><Sparkles size={16} className="text-violet-600" />{t('apikeys_oauth_title')}</p>
+        <ol className="list-decimal ps-5 space-y-1 text-xs text-gray-600 dark:text-zinc-300 leading-relaxed">
+          {t('apikeys_oauth_steps', { returnObjects: true }).map((x) => <li key={x}>{x}</li>)}
+        </ol>
+        <div className="flex flex-wrap gap-2">
+          <code dir="ltr" className="flex-1 min-w-48 rounded-xl bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 px-3 py-2 text-xs dark:text-zinc-200">{MCP_URL}</code>
+          <button type="button" onClick={() => handleCopy('oauth', MCP_URL)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold px-3 py-2">
+            {copied === 'oauth' ? <><Check size={13} />{t('apikeys_copied')}</> : <><Copy size={13} />{t('apikeys_copy')}</>}
+          </button>
+          <a href="https://claude.ai/settings/connectors" target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gray-900 dark:bg-white dark:text-gray-900 text-white text-xs font-bold px-3 py-2">
+            <ExternalLink size={13} />{t('apikeys_oauth_open')}
+          </a>
+        </div>
+        <p className="text-[11px] text-gray-500 dark:text-zinc-400">{t('apikeys_oauth_or')}</p>
       </div>
 
       {newKey && (

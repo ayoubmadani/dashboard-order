@@ -270,5 +270,13 @@
   "ga_err_denied": "You cancelled in the Google window.",
   "ga_err_scope": "Allow Google Analytics access in the Google window, then try again.",
   "ga_err_state": "Link expired, try again.",
-  "ga_err_google": "Could not connect to Google, try again."
+  "ga_err_google": "Could not connect to Google, try again.",
+  "apikeys_oauth_title": "Connect Claude in one click (no key)",
+  "apikeys_oauth_steps": [
+    "Copy the link below.",
+    "Open Claude → Settings → Connectors → “Add custom connector”, paste the link and name it MD Store.",
+    "Click “Connect”, then “Allow” on the page that opens — done."
+  ],
+  "apikeys_oauth_open": "Open Claude connectors",
+  "apikeys_oauth_or": "Or create a key below and put it at the end of the link (other tools)."
 }

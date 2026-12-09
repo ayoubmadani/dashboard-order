@@ -6,7 +6,8 @@ import { FIXED_PAGES, RESERVED_SLUGS, SLUG_RE } from '../core/schema/presets.js'
 const ICON = { home: House, product: Package, cart: ShoppingCart, success: BadgeCheck, bundle: Boxes, contact: Mail, privacy: ShieldCheck, terms: Scale, cookies: Cookie, confirm: MessageSquare }
 
 // قائمة الصفحات أعلى لوحة Outline (مثل Figma): الصفحة الحالية، إضافة، حذف الإضافية
-export default function PagesPanel({ site, page, onSelect, onAdd, onDelete }) {
+export default function PagesPanel({ site, page, onSelect, onAdd, onDelete, onSetHome }) {
+  const home = site.homePage && site.pages[site.homePage] ? site.homePage : 'home' // الصفحة التي يعرضها الرابط /
   const [adding, setAdding] = useState(false)
   const custom = Object.entries(site.pages).filter(([id]) => !FIXED_PAGES.some((p) => p.id === id))
   const rows = [...FIXED_PAGES.map((p) => [p.id, ui(p.label), false]), ...custom.map(([id, p]) => [id, p.title || id, true])]
@@ -30,7 +31,18 @@ export default function PagesPanel({ site, page, onSelect, onAdd, onDelete }) {
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
                 <span className="truncate">{label}</span>
                 {removable && <span className="truncate text-[11px] text-gray-400" dir="ltr">/{id}</span>}
+                {removable && id === home && <span className="shrink-0 rounded-full bg-emerald-100 px-1.5 text-[10px] font-semibold text-emerald-800">{ui('رئيسية')}</span>}
+                {id === 'home' && home !== 'home' && <span className="truncate text-[10px] text-gray-400" title={ui('غير معروضة: الرئيسية صفحة أخرى')}>({ui('غير معروضة: الرئيسية صفحة أخرى')})</span>}
               </button>
+              {removable && onSetHome && (
+                <button type="button" aria-pressed={id === home}
+                  aria-label={id === home ? ui('الصفحة الرئيسية الآن — اضغط لإرجاع الرئيسية العادية') : ui('اجعلها الصفحة الرئيسية')}
+                  title={id === home ? ui('الصفحة الرئيسية الآن — اضغط لإرجاع الرئيسية العادية') : ui('اجعلها الصفحة الرئيسية')}
+                  onClick={() => onSetHome(id === home ? 'home' : id)}
+                  className={`rounded p-1 ${id === home ? 'text-emerald-700' : 'text-gray-400 opacity-0 hover:text-indigo-700 focus:opacity-100 group-hover:opacity-100'}`}>
+                  <House className="h-3.5 w-3.5" />
+                </button>
+              )}
               {removable && (
                 <button type="button" aria-label={ui('حذف صفحة {x}', { x: label })} title={ui('حذف')}
                   onClick={() => { if (window.confirm(ui('حذف صفحة «{x}»؟', { x: label }))) onDelete(id) }}
